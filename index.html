@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psicología del Aprendizaje y la Motivación · UFV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a3a5c;
+  --navy-dark: #0f2540;
+  --navy-mid: #1e4570;
+  --navy-light: #2a5080;
+  --sky: #4a90c4;
+  --sky-light: #7ab3d8;
+  --cream: #f6f5f1;
+  --white: #ffffff;
+  --g100: #f0eff5;
+  --g200: #e2e1ea;
+  --g300: #c8c7d8;
+  --g400: #9b9aaa;
+  --g600: #5a5870;
+  --red: #b83232;
+  --red-bg: #fdf2f2;
+  --red-bd: #f0c0c0;
+  --green: #1a6e42;
+  --green-bg: #f0faf5;
+  --green-bd: #a0d8bb;
+  --amber: #b85c10;
+  --amber-bg: #fef7f0;
+  --amber-bd: #f0d0a8;
+  --purple: #5a3a8a;
+  --purple-bg: #f5f0fc;
+  --purple-bd: #c8a8f0;
+  --text: #18182a;
+  --muted: #5a5870;
+  --sd: 0 2px 10px rgba(15,37,64,.07);
+  --sm: 0 6px 24px rgba(15,37,64,.10);
+  --sl: 0 16px 48px rgba(15,37,64,.14);
+  --r: 12px;
+  --rs: 8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cream);color:var(--text);font-family:'Source Sans 3',sans-serif;font-weight:300;min-height:100vh;line-height:1.6;}
+
+/* ── HEADER ── */
+.hdr{background:var(--white);border-bottom:1px solid var(--g200);padding:16px 36px;display:flex;align-items:center;gap:20px;box-shadow:var(--sd);position:sticky;top:0;z-index:200;}
+.hdr img{height:44px;}
+.hdr-div{width:1px;height:38px;background:var(--g200);}
+.hdr-text h1{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--navy-dark);line-height:1.2;}
+.hdr-text p{font-size:0.72rem;color:var(--g400);font-weight:400;letter-spacing:.05em;text-transform:uppercase;}
+
+/* ── TABS ── */
+.tabs{background:var(--white);border-bottom:2px solid var(--g200);display:flex;padding:0 36px;gap:2px;overflow-x:auto;}
+.tab{padding:13px 22px;border:none;background:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:.88rem;font-weight:600;color:var(--g400);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.tab:hover{color:var(--navy);}
+.tab.on{color:var(--navy);border-bottom-color:var(--navy);}
+
+/* ── MAIN ── */
+.main{max-width:860px;margin:0 auto;padding:44px 20px 80px;}
+.tc{display:none;}
+.tc.on{display:block;}
+
+/* ── INTRO BANNER ── */
+.banner{background:var(--navy);color:var(--white);border-radius:var(--r);padding:28px 32px;margin-bottom:36px;box-shadow:var(--sm);position:relative;overflow:hidden;}
+.banner::after{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.03);}
+.chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.banner h2{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:6px;}
+.banner p{font-size:.88rem;opacity:.8;line-height:1.7;}
+
+/* ── SECTION HEADING ── */
+.sh{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy-dark);margin:32px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--g200);display:flex;align-items:center;gap:8px;}
+
+/* ══════════════════════════════════════
+   TAB 1 · WEINER ALGORITHM
+══════════════════════════════════════ */
+
+/* Caso selector */
+.cpills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.cpill{background:var(--white);border:2px solid var(--g200);border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:600;color:var(--g600);cursor:pointer;transition:all .18s;}
+.cpill:hover{border-color:var(--sky);color:var(--navy);}
+.cpill.on{background:var(--navy);border-color:var(--navy);color:var(--white);}
+
+/* Scenario */
+.sw{display:none;}
+.sw.on{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sc-head{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:24px 28px;margin-bottom:16px;box-shadow:var(--sd);}
+.atags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.atag{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:4px;}
+.int{background:#e8f0fa;color:#1a3a7a;}
+.ext{background:#faf0e8;color:#7a3a1a;}
+.sta{background:#e8faf0;color:#1a6a3a;}
+.uns{background:#faf5e8;color:#7a6a1a;}
+.unc{background:#fae8f0;color:#7a1a3a;}
+.con{background:#f0e8fa;color:#3a1a7a;}
+.sc-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy-dark);font-weight:700;margin-bottom:4px;}
+.sc-desc{font-size:.87rem;color:var(--muted);}
+
+/* Student quote */
+.squo{background:var(--g100);border-radius:var(--r);padding:18px 22px;margin-bottom:16px;border-left:4px solid var(--sky-light);display:flex;align-items:flex-start;gap:14px;}
+.sav{width:38px;height:38px;min-width:38px;background:var(--sky-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.squo-t{font-size:.88rem;color:var(--g600);}
+.squo-t strong{display:block;color:var(--navy);font-size:.97rem;margin-bottom:3px;}
+
+/* Choice box */
+.cbox{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:22px 26px;margin-bottom:14px;box-shadow:var(--sd);}
+.cbox h3{font-size:.92rem;font-weight:600;color:var(--navy);margin-bottom:14px;}
+.copts{display:grid;gap:9px;}
+.copt{background:var(--g100);border:2px solid transparent;border-radius:var(--rs);padding:13px 16px;cursor:pointer;font-size:.87rem;font-weight:400;color:var(--text);text-align:left;transition:all .16s;display:flex;align-items:flex-start;gap:11px;}
+.copt:hover{background:#edf3fb;border-color:var(--sky-light);}
+.ol{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--white);border:2px solid var(--g200);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.76rem;color:var(--g400);flex-shrink:0;margin-top:1px;}
+
+/* Feedback panels */
+.fb{display:none;margin-bottom:20px;}
+.fb.on{display:block;animation:fadeUp .28s ease;}
+
+.fb-card{border-radius:var(--r);border:1px solid;overflow:hidden;margin-bottom:12px;}
+.fb-wrong{border-color:var(--red-bd);background:var(--red-bg);}
+.fb-right{border-color:var(--green-bd);background:var(--green-bg);}
+.fb-ok{border-color:var(--green-bd);background:var(--green-bg);}
+.fb-tip{border-color:var(--amber-bd);background:var(--amber-bg);}
+.fb-obj{border-color:var(--purple-bd);background:var(--purple-bg);}
+
+.fb-hdr{display:flex;align-items:center;gap:9px;padding:12px 18px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid;}
+.fb-wrong .fb-hdr{color:var(--red);border-color:var(--red-bd);}
+.fb-right .fb-hdr,.fb-ok .fb-hdr{color:var(--green);border-color:var(--green-bd);}
+.fb-tip .fb-hdr{color:var(--amber);border-color:var(--amber-bd);}
+.fb-obj .fb-hdr{color:var(--purple);border-color:var(--purple-bd);}
+
+.fb-body{padding:14px 18px;font-size:.87rem;line-height:1.7;}
+.fb-wrong .fb-body{color:#6a2020;}
+.fb-right .fb-body,.fb-ok .fb-body{color:#1a4030;}
+.fb-tip .fb-body{color:#6a4010;}
+.fb-obj .fb-body{color:#3a1a6a;}
+
+.fq{font-style:italic;font-size:.92rem;padding:9px 13px;border-radius:6px;margin:8px 0;}
+.fb-wrong .fq{background:rgba(184,50,50,.07);color:var(--red);}
+.fb-right .fq,.fb-ok .fq{background:rgba(26,110,66,.07);color:var(--green);}
+
+.il{list-style:none;margin-top:9px;}
+.il li{padding:3px 0 3px 20px;position:relative;font-size:.84rem;}
+.il li::before{content:'→';position:absolute;left:2px;opacity:.6;}
+
+.good-banner{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.9rem;color:var(--green);font-weight:600;}
+.retry{background:var(--navy);color:var(--white);border:none;border-radius:var(--rs);padding:11px 22px;font-family:'Source Sans 3',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .18s;margin-top:6px;}
+.retry:hover{background:var(--navy-light);}
+
+
+/* ══════════════════════════════════════
+   TAB 2 · DWECK FLASHCARDS
+══════════════════════════════════════ */
+.fc-intro{font-size:.9rem;color:var(--muted);margin-bottom:24px;line-height:1.7;}
+.fc-progress{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.fc-prog-bar{flex:1;height:6px;background:var(--g200);border-radius:999px;overflow:hidden;}
+.fc-prog-fill{height:100%;background:var(--navy);border-radius:999px;transition:width .4s ease;}
+.fc-prog-text{font-size:.78rem;font-weight:600;color:var(--g400);white-space:nowrap;}
+
+.fc-deck{position:relative;min-height:320px;margin-bottom:24px;}
+.fc-card{position:absolute;width:100%;transition:opacity .3s ease;display:none;}
+.fc-card.fc-active{display:block;}
+
+.card-scene{width:100%;perspective:1200px;}
+.card-flip{width:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);min-height:280px;}
+.card-flip.flipped{transform:rotateY(180deg);}
+.card-face{position:absolute;width:100%;min-height:280px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);border:1px solid var(--g200);box-shadow:var(--sm);overflow:hidden;}
+.card-front{background:var(--white);}
+.card-back{background:var(--navy);color:var(--white);transform:rotateY(180deg);}
+
+.cf-top{padding:22px 26px 16px;}
+.cf-tag{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:12px;display:inline-block;}
+.cf-scenario{font-size:1.0rem;font-weight:300;line-height:1.65;color:var(--text);}
+.cf-scenario em{font-style:italic;color:var(--navy);}
+
+.cf-q{padding:0 26px 20px;font-size:.84rem;font-weight:600;color:var(--g600);}
+
+.cf-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 26px 24px;}
+.cf-opt{border:2px solid var(--g200);border-radius:var(--rs);padding:11px 14px;cursor:pointer;font-size:.84rem;font-weight:600;text-align:center;transition:all .16s;background:var(--g100);color:var(--g600);}
+.cf-opt:hover{border-color:var(--sky);color:var(--navy);}
+.cf-opt.wrong{border-color:var(--red-bd);background:var(--red-bg);color:var(--red);}
+.cf-opt.correct{border-color:var(--green-bd);background:var(--green-bg);color:var(--green);}
+
+/* Card back */
+.cb-icon{font-size:2.2rem;margin-bottom:8px;}
+.cb-verdict{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:4px;}
+.cb-label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:16px;}
+.cb-exp{font-size:.87rem;opacity:.85;line-height:1.7;margin-bottom:14px;}
+.cb-key{font-size:.82rem;opacity:.75;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;font-style:italic;}
+.card-back-inner{padding:28px 30px;}
+
+.fc-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.fc-nav-btn{background:var(--white);border:2px solid var(--g200);border-radius:999px;padding:9px 20px;font-family:'Source Sans 3',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;color:var(--navy);transition:all .18s;}
+.fc-nav-btn:hover:not(:disabled){border-color:var(--navy);background:var(--navy);color:var(--white);}
+.fc-nav-btn:disabled{opacity:.35;cursor:default;}
+.fc-flip-btn{background:var(--navy);color:var(--white);border:none;border-radius:999px;padding:10px 24px;font-family:'Source Sans 3',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .18s;}
+.fc-flip-btn:hover{background:var(--navy-light);}
+.fc-flip-btn.hidden{visibility:hidden;}
+
+.fc-score-box{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:28px 32px;text-align:center;box-shadow:var(--sm);}
+.fc-score-num{font-family:'Playfair Display',serif;font-size:3rem;color:var(--navy);font-weight:700;line-height:1;}
+.fc-score-label{font-size:.85rem;color:var(--muted);margin-top:4px;margin-bottom:20px;}
+.fc-restart{background:var(--navy);color:var(--white);border:none;border-radius:var(--rs);padding:12px 28px;font-family:'Source Sans 3',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;}
+
+
+/* ══════════════════════════════════════
+   TAB 3 · DIAGNÓSTICO MOTIVACIONAL
+══════════════════════════════════════ */
+
+/* Case selector */
+.dt-cases{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.dt-pill{background:var(--white);border:2px solid var(--g200);border-radius:var(--r);padding:14px 18px;cursor:pointer;transition:all .18s;text-align:left;flex:1;min-width:180px;max-width:220px;}
+.dt-pill:hover{border-color:var(--sky);box-shadow:var(--sd);}
+.dt-pill.on{border-color:var(--navy);background:rgba(26,58,92,.04);}
+.dt-pill-name{font-weight:700;font-size:.9rem;color:var(--navy-dark);margin-bottom:2px;}
+.dt-pill-sub{font-size:.76rem;color:var(--muted);}
+.dt-pill-problem{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:5px;padding:2px 8px;border-radius:999px;display:inline-block;}
+
+/* Scenario */
+.dt-case{display:none;}
+.dt-case.on{display:block;animation:fadeUp .3s ease;}
+
+.scenario-panel{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:26px 30px;margin-bottom:24px;box-shadow:var(--sd);}
+.sp-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin-bottom:10px;}
+.sp-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy-dark);margin-bottom:4px;}
+.sp-context{font-size:.82rem;color:var(--muted);margin-bottom:14px;font-weight:600;}
+.sp-quote{background:var(--g100);border-left:4px solid var(--sky-light);border-radius:0 var(--rs) var(--rs) 0;padding:14px 18px;font-size:.9rem;line-height:1.7;color:var(--g600);font-style:italic;}
+.sp-quote strong{font-style:normal;color:var(--navy);}
+
+/* Tree path */
+.dt-path{display:flex;flex-direction:column;gap:0;}
+
+.dt-node{opacity:0;transform:translateY(12px);transition:opacity .35s ease, transform .35s ease;pointer-events:none;}
+.dt-node.visible{opacity:1;transform:translateY(0);pointer-events:all;}
+
+.dt-connector{width:2px;height:28px;background:var(--g200);margin:0 auto;}
+.dt-connector.active{background:var(--navy);}
+
+.dt-question{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sd);}
+.dt-q-step{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin-bottom:8px;}
+.dt-q-text{font-size:.95rem;font-weight:600;color:var(--navy);margin-bottom:16px;line-height:1.5;}
+
+.dt-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:560px){.dt-options{grid-template-columns:1fr;}}
+.dt-opt{background:var(--g100);border:2px solid var(--g200);border-radius:var(--rs);padding:14px 16px;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--text);text-align:left;transition:all .16s;line-height:1.5;position:relative;}
+.dt-opt:hover:not(:disabled){background:#edf3fb;border-color:var(--sky);}
+.dt-opt:disabled{cursor:default;}
+.dt-opt.selected-wrong{border-color:var(--red-bd);background:var(--red-bg);color:var(--red);}
+.dt-opt.selected-right{border-color:var(--green-bd);background:var(--green-bg);color:var(--green);}
+.dt-opt.show-right{border-color:var(--green-bd);background:var(--green-bg);color:var(--green);}
+
+/* Inline feedback after wrong */
+.dt-inline-fb{margin-top:12px;padding:12px 16px;border-radius:var(--rs);font-size:.84rem;line-height:1.65;display:none;}
+.dt-inline-fb.show{display:block;}
+.dt-inline-fb.wrong{background:var(--red-bg);border:1px solid var(--red-bd);color:#6a2020;}
+.dt-inline-fb.right{background:var(--green-bg);border:1px solid var(--green-bd);color:#1a4030;}
+
+.dt-retry{background:none;border:1px solid var(--g300);border-radius:var(--rs);padding:7px 14px;font-size:.8rem;font-weight:600;color:var(--g600);cursor:pointer;margin-top:10px;transition:all .16s;}
+.dt-retry:hover{border-color:var(--navy);color:var(--navy);}
+
+/* Diagnosis terminal node */
+.dt-diagnosis{background:var(--navy);color:var(--white);border-radius:var(--r);padding:28px 32px;margin-top:4px;}
+.dt-diag-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:10px;}
+.dt-diag-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:6px;line-height:1.3;}
+.dt-diag-sub{font-size:.88rem;opacity:.75;margin-bottom:20px;line-height:1.65;}
+
+.dt-strats{margin-top:4px;}
+.dt-strats-title{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:10px;}
+.dt-strat-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--rs);padding:12px 16px;margin-bottom:8px;font-size:.85rem;line-height:1.6;}
+.dt-strat-item strong{display:block;font-size:.8rem;opacity:.85;margin-bottom:3px;}
+.dt-strat-item:last-child{margin-bottom:0;}
+
+.dt-model-label{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;opacity:.65;font-style:italic;line-height:1.6;}
+
+.dt-restart{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:var(--white);border-radius:var(--rs);padding:10px 22px;font-family:'Source Sans 3',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;margin-top:18px;transition:background .18s;}
+.dt-restart:hover{background:rgba(255,255,255,.2);}
+
+/* Framework mini */
+.fw-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+@media(max-width:560px){.fw-mini{grid-template-columns:1fr;}}
+.fw-mini-item{padding:14px 16px;border-radius:var(--rs);border:1px solid;text-align:center;}
+.fw-mini-v{border-color:rgba(74,144,196,.3);background:rgba(74,144,196,.05);}
+.fw-mini-e{border-color:rgba(122,48,128,.3);background:rgba(122,48,128,.05);}
+.fw-mini-icon{font-size:1.4rem;margin-bottom:6px;}
+.fw-mini-title{font-weight:700;font-size:.88rem;margin-bottom:3px;}
+.fw-mini-v .fw-mini-title{color:var(--sky);}
+.fw-mini-e .fw-mini-title{color:#7a3080;}
+.fw-mini-desc{font-size:.78rem;color:var(--muted);line-height:1.5;}
+
+/* ── FOOTER ── */
+.footer{text-align:center;margin-top:44px;padding-top:20px;border-top:1px solid var(--g200);font-size:.76rem;color:var(--g400);}
+
+
+/* ── FOOTER ── */
+.footer{text-align:center;margin-top:44px;padding-top:20px;border-top:1px solid var(--g200);font-size:.76rem;color:var(--g400);}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <img src="data:image/jpeg;base64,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" alt="UFV">
+  <div class="hdr-div"></div>
+  <div class="hdr-text">
+    <h1>Psicología educativa en contextos formales</h1>
+    <p>Herramienta interactiva · Módulo Motivación · UFV</p>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="switchTab('weiner',this)">Teoría Atribucional de Weiner</button>
+  <button class="tab" onclick="switchTab('dweck',this)">Mindsets de Dweck</button>
+  <button class="tab" onclick="switchTab('motiv',this)">Diagnóstico de motivación</button>
+</div>
+
+<!-- ══════════════════ TAB 1: WEINER ══════════════════ -->
+<div class="tc on" id="tab-weiner">
+<div class="main">
+  <div class="banner">
+    <div class="chip">Bernard Weiner · Teoría Atribucional</div>
+    <h2>Algoritmo de intervención docente</h2>
+    <p>Selecciona un estilo atribucional. Elige la respuesta que darías como docente y analiza su impacto motivacional.</p>
+  </div>
+
+  <div class="cpills">
+    <button class="cpill on" onclick="showCase('c1',this)">Capacidad fija</button>
+    <button class="cpill" onclick="showCase('c2',this)">Esfuerzo</button>
+    <button class="cpill" onclick="showCase('c3',this)">Dificultad tarea</button>
+    <button class="cpill" onclick="showCase('c4',this)">Mala suerte</button>
+    <button class="cpill" onclick="showCase('c5',this)">Buena suerte (éxito)</button>
+    <button class="cpill" onclick="showCase('c6',this)">Talento fijo (éxito)</button>
+  </div>
+
+  <!-- ── CASO 1 ── -->
+  <div class="sw on" id="c1">
+    <div class="sc-head">
+      <div class="atags"><span class="atag int">Interno</span><span class="atag sta">Estable</span><span class="atag unc">Incontrolable</span></div>
+      <div class="sc-title">Capacidad fija · "No sirvo para esto"</div>
+      <div class="sc-desc">Un estudiante suspende Estadística con un 3,8. Atribuye el resultado a una incapacidad innata, permanente y fuera de su control.</div>
+    </div>
+    <div class="squo">
+      <div class="sav">🧑‍🎓</div>
+      <div class="squo-t"><strong>"Soy malo en esto, no se me dan los números."</strong>La causa está en él (interna), siempre ha sido así (estable) y no puede cambiarlo (incontrolable). Es la atribución más dañina para la motivación.</div>
+    </div>
+    <div class="cbox" id="cp1">
+      <h3>¿Qué le respondes como docente?</h3>
+      <div class="copts">
+        <button class="copt" onclick="choose('c1','A','cp1')"><span class="ol">A</span>«Entiendo que no fue bien. Todos tenemos materias que nos cuestan más, es algo que les pasa a muchos estudiantes.»</button>
+        <button class="copt" onclick="choose('c1','B','cp1')"><span class="ol">B</span>«Aquí lo que veo es que la estrategia de preparación no fue suficiente. ¿Cómo organizaste el estudio para este examen?»</button>
+        <button class="copt" onclick="choose('c1','C','cp1')"><span class="ol">C</span>«Necesitas invertir más horas en este tema. Si dedicas el doble de tiempo al estudio, los resultados cambiarán seguro.»</button>
+      </div>
+    </div>
+    <div class="fb" id="c1-A">
+      <div class="fb-card fb-wrong">
+        <div class="fb-hdr">❌ Opción A · Valida la idea de rasgo fijo</div>
+        <div class="fb-body">
+          <div class="fq">«Todos tenemos materias que nos cuestan más, es algo que les pasa a muchos estudiantes.»</div>
+          <p>Aunque busca normalizar, esta respuesta refuerza implícitamente la idea de que hay personas a las que «las matemáticas no se les dan». Weiner denomina esto <strong>emoción de resignación</strong>, y es el predictor más potente del abandono futuro.</p>
+          <ul class="il">
+            <li>Consolida la atribución interna-estable-incontrolable, la más perjudicial.</li>
+            <li>El estudiante concluye: «si a mucha gente le pasa, es que yo tampoco puedo cambiarlo».</li>
+            <li>Cierra cualquier conversación sobre el proceso de preparación.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right">
+        <div class="fb-hdr">✅ La respuesta más eficaz es la B</div>
+        <div class="fb-body">
+          <div class="fq">«Aquí lo que veo es que la estrategia de preparación no fue suficiente. ¿Cómo organizaste el estudio?»</div>
+          <p>Desplaza la atribución de «capacidad fija» a «estrategia mejorable», haciendo la causa interna pero ahora inestable y controlable.</p>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Desestabilizar la creencia de rasgo fijo redirigiendo hacia el proceso. La estrategia es modificable; la capacidad innata, no.</div></div>
+      <button class="retry" onclick="reset('c1','cp1')">↩ Intentar con otra respuesta</button>
+    </div>
+    <div class="fb" id="c1-B">
+      <div class="good-banner">✅ ¡Correcto! Esta es la intervención más eficaz en este caso.</div>
+      <div class="fb-card fb-ok">
+        <div class="fb-hdr">✅ Opción B · Redirige hacia el proceso controlable</div>
+        <div class="fb-body">
+          <div class="fq">«Aquí lo que veo es que la estrategia de preparación no fue suficiente. ¿Cómo organizaste el estudio?»</div>
+          <p>Opera un <strong>cambio de dimensión atribucional</strong>: sustituye «capacidad» (incontrolable) por «estrategia» (controlable). La pregunta final activa la reflexión metacognitiva del estudiante sin imponerle ninguna conclusión.</p>
+          <ul class="il">
+            <li>No niega el fracaso, lo reencuadra como información útil.</li>
+            <li>La pregunta convierte al estudiante en agente activo del análisis.</li>
+            <li>Genera emoción de esperanza en lugar de resignación (Weiner, 1985).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Transformar la atribución de <em>interno-estable-incontrolable</em> a <em>interno-inestable-controlable</em>. Así el error se convierte en punto de partida, no en veredicto.</div></div>
+      <button class="retry" onclick="reset('c1','cp1')">↩ Ver cómo responden las otras opciones</button>
+    </div>
+    <div class="fb" id="c1-C">
+      <div class="fb-card fb-tip">
+        <div class="fb-hdr">⚠️ Opción C · Prescribe cantidad sin trabajar la atribución</div>
+        <div class="fb-body">
+          <div class="fq">«Necesitas invertir más horas. Si dedicas el doble de tiempo, los resultados cambiarán seguro.»</div>
+          <p>Implica que el problema es de esfuerzo (controlable), lo cual podría ser útil, pero no cuestiona la creencia de incapacidad. Si el estudiante estudia más horas con la misma estrategia ineficaz, el resultado no cambiará y la creencia de incapacidad se <em>reforzará</em>. Además, la palabra «seguro» crea una expectativa que podría no cumplirse.</p>
+          <ul class="il">
+            <li>No aborda la atribución de capacidad fija.</li>
+            <li>Confunde cantidad de esfuerzo con calidad de estrategia.</li>
+            <li>Si el resultado no mejora, el fracaso confirma la incapacidad percibida.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Pregunta por el <em>proceso</em> de preparación, no por la cantidad. Esto redirige la atribución hacia factores estratégicos, modificables y controlables.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Desestabilizar la creencia de incapacidad y redirigir hacia el proceso estratégico (controlable e inestable).</div></div>
+      <button class="retry" onclick="reset('c1','cp1')">↩ Intentar con otra respuesta</button>
+    </div>
+  </div>
+
+  <!-- ── CASO 2 ── -->
+  <div class="sw" id="c2">
+    <div class="sc-head">
+      <div class="atags"><span class="atag int">Interno</span><span class="atag uns">Inestable</span><span class="atag con">Controlable</span></div>
+      <div class="sc-title">Esfuerzo · "No me preparé bien"</div>
+      <div class="sc-desc">El mismo suspenso. Este estudiante reconoce que su preparación fue insuficiente. Atribución saludable si se convierte en acción, pero puede quedar paralizada en culpa.</div>
+    </div>
+    <div class="squo">
+      <div class="sav">🧑‍🎓</div>
+      <div class="squo-t"><strong>"No estudié bien, creo que no me esforcé lo suficiente."</strong>Reconoce responsabilidad (interno, controlable). El reto es convertir esta culpa en planificación sin moralizar.</div>
+    </div>
+    <div class="cbox" id="cp2">
+      <h3>¿Cómo aprovechas esta atribución saludable?</h3>
+      <div class="copts">
+        <button class="copt" onclick="choose('c2','A','cp2')"><span class="ol">A</span>«Habla bien de ti que lo reconozcas. Eso sí, para el próximo examen tendrás que tomártelo más en serio y esforzarte de verdad.»</button>
+        <button class="copt" onclick="choose('c2','B','cp2')"><span class="ol">B</span>«Qué bien que lo identifiques. Ahora lo importante es concretar: ¿qué cambiarías exactamente en cómo te preparas la próxima vez?»</button>
+        <button class="copt" onclick="choose('c2','C','cp2')"><span class="ol">C</span>«Es lo que es. Si no te preparas, los resultados son predecibles. Hay que asumir las consecuencias de las propias decisiones.»</button>
+      </div>
+    </div>
+    <div class="fb" id="c2-A">
+      <div class="fb-card fb-tip">
+        <div class="fb-hdr">⚠️ Opción A · Elogio genérico + prescripción vaga</div>
+        <div class="fb-body">
+          <div class="fq">«Eso sí, para el próximo tendrás que tomártelo más en serio y esforzarte de verdad.»</div>
+          <p>La intención es buena, pero decirle que «se esfuerce más» sin concretar <em>qué</em> cambiar es una instrucción vacía. Weiner distingue entre atribuir al esfuerzo (cantidad) y cambiar la <strong>estrategia de esfuerzo</strong> (calidad). Sin esta distinción, el estudiante repite el mismo proceso con más horas y los resultados no mejoran.</p>
+          <ul class="il">
+            <li>El reconocimiento inicial es correcto pero se diluye en la instrucción vaga.</li>
+            <li>«Tomárselo más en serio» puede sonar como un juicio moral, no como orientación.</li>
+            <li>No abre ningún diálogo sobre el proceso concreto de mejora.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Capitaliza la atribución correcta preguntando específicamente qué cambiaría. Convierte la culpa en planificación accionable.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Transformar la culpa en autorregulación. El ciclo plan→acción→revisión requiere concretar cambios estratégicos, no solo intenciones de esfuerzo.</div></div>
+      <button class="retry" onclick="reset('c2','cp2')">↩ Intentar con otra respuesta</button>
+    </div>
+    <div class="fb" id="c2-B">
+      <div class="good-banner">✅ ¡Correcto! Estás capitalizando la mejor atribución posible.</div>
+      <div class="fb-card fb-ok">
+        <div class="fb-hdr">✅ Opción B · Convierte la culpa en planificación estratégica</div>
+        <div class="fb-body">
+          <div class="fq">«Qué bien que lo identifiques. Ahora lo importante es concretar: ¿qué cambiarías exactamente?»</div>
+          <p>El estudiante ya tiene la atribución más útil (interna-inestable-controlable). Tu intervención la <strong>capitaliza</strong> en lugar de limitarse a validarla. La pregunta «¿qué cambiarías exactamente?» activa la metacognición y transforma la emoción de culpa en esperanza activa.</p>
+          <ul class="il">
+            <li>Diferencia calidad de esfuerzo (estrategia) de cantidad (horas).</li>
+            <li>El estudiante asume agencia sobre las decisiones de preparación.</li>
+            <li>Inicia un proceso de autorregulación: planificar, ejecutar y revisar.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Mantener la atribución controlable y especificar la estrategia eficaz. El ciclo de autorregulación es el mecanismo que transforma esta atribución en mejora real.</div></div>
+      <button class="retry" onclick="reset('c2','cp2')">↩ Ver cómo responden las otras opciones</button>
+    </div>
+    <div class="fb" id="c2-C">
+      <div class="fb-card fb-wrong">
+        <div class="fb-hdr">❌ Opción C · Culpa sin constructividad · Efecto paralizante</div>
+        <div class="fb-body">
+          <div class="fq">«Es lo que es. Si no te preparas, los resultados son predecibles. Hay que asumir las consecuencias.»</div>
+          <p>Esta respuesta activa lo que Weiner denomina <strong>emoción de culpa sin salida</strong>. La culpa es útil cuando genera cambio; cuando va acompañada de una sentencia cerrada («las consecuencias son las que son»), produce parálisis o cinismo, no motivación.</p>
+          <ul class="il">
+            <li>No ofrece ninguna ruta de mejora concreta.</li>
+            <li>El tono puede dañar la relación docente-estudiante.</li>
+            <li>Confirma el fracaso sin abrirlo a revisión, cerrando el aprendizaje.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Confirma el reconocimiento del estudiante y lo convierte en pregunta estratégica concreta.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Convertir la culpa en acción planificada. La diferencia entre culpa paralizante y culpa funcional está en si genera o no una ruta concreta de cambio.</div></div>
+      <button class="retry" onclick="reset('c2','cp2')">↩ Intentar con otra respuesta</button>
+    </div>
+  </div>
+
+  <!-- ── CASO 3 ── -->
+  <div class="sw" id="c3">
+    <div class="sc-head">
+      <div class="atags"><span class="atag ext">Externo</span><span class="atag sta">Estable</span></div>
+      <div class="sc-title">Dificultad de la tarea · "El examen era imposible"</div>
+      <div class="sc-desc">El estudiante atribuye el suspenso a la dificultad del examen. Causa externa y estable: la asignatura siempre será difícil, así que no hay nada que hacer.</div>
+    </div>
+    <div class="squo">
+      <div class="sav">🧑‍🎓</div>
+      <div class="squo-t"><strong>"El examen era demasiado difícil. No había quien lo pasara así."</strong>Elimina su propia agencia. Si la causa es la dificultad inherente de la tarea, prepararse mejor no sirve de nada.</div>
+    </div>
+    <div class="cbox" id="cp3">
+      <h3>¿Cómo reintroduces la agencia del estudiante?</h3>
+      <div class="copts">
+        <button class="copt" onclick="choose('c3','A','cp3')"><span class="ol">A</span>«El nivel fue alto este año, reconozco que era exigente. Intentaré ajustarlo mejor en la próxima convocatoria para que sea más equilibrado.»</button>
+        <button class="copt" onclick="choose('c3','B','cp3')"><span class="ol">B</span>«Era exigente, de acuerdo. Pero algunos compañeros sí aprobaron. ¿Qué crees que hicieron diferente en su preparación?»</button>
+        <button class="copt" onclick="choose('c3','C','cp3')"><span class="ol">C</span>«La dificultad es parte del proceso universitario. Necesitas ir acostumbrándote a exámenes exigentes porque en el ámbito profesional también los habrá.»</button>
+      </div>
+    </div>
+    <div class="fb" id="c3-A">
+      <div class="fb-card fb-wrong">
+        <div class="fb-hdr">❌ Opción A · Valida la externalización y elimina la agencia</div>
+        <div class="fb-body">
+          <div class="fq">«El nivel fue alto, intentaré ajustarlo mejor en la próxima convocatoria.»</div>
+          <p>Al asumir que el problema fue el examen (y comprometerse a cambiarlo), el docente confirma que la causa del suspenso era externa. El estudiante no tiene ningún motivo para revisar su proceso de preparación: el problema está en la prueba, no en él. Esto genera <strong>desesperanza</strong> en términos de Weiner.</p>
+          <ul class="il">
+            <li>Elimina la agencia del estudiante de forma definitiva.</li>
+            <li>El docente asume la responsabilidad del fracaso en lugar del estudiante.</li>
+            <li>Para el próximo examen, el estudiante seguirá esperando que «sea más fácil».</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Reconoce la dificultad (honestidad) pero introduce evidencia de variabilidad de resultados, lo que reintroduce la agencia personal.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Reintroducir la agencia del estudiante dentro de una tarea objetivamente exigente. La referencia al grupo actúa como evidencia que el estudiante no puede ignorar.</div></div>
+      <button class="retry" onclick="reset('c3','cp3')">↩ Intentar con otra respuesta</button>
+    </div>
+    <div class="fb" id="c3-B">
+      <div class="good-banner">✅ ¡Excelente! Esta estructura de respuesta es la más eficaz pedagógica y psicológicamente.</div>
+      <div class="fb-card fb-ok">
+        <div class="fb-hdr">✅ Opción B · Valida sin exculpar · Reintroduce la agencia</div>
+        <div class="fb-body">
+          <div class="fq">«Era exigente, de acuerdo. Pero algunos compañeros sí aprobaron. ¿Qué crees que hicieron diferente?»</div>
+          <p>La estructura es: <strong>(1)</strong> reconoce la dificultad real (no invalida al estudiante), <strong>(2)</strong> introduce evidencia de variabilidad del resultado dentro del mismo contexto (la tarea difícil no explica <em>todo</em>), <strong>(3)</strong> devuelve al estudiante la pregunta para que genere sus propias hipótesis sobre los factores de preparación.</p>
+          <ul class="il">
+            <li>La comparación con compañeros es evidencia social difícil de refutar.</li>
+            <li>La pregunta es curiosa, no acusatoria: no impone una conclusión.</li>
+            <li>Activa la reflexión sobre qué factores controlables pueden haber influido.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Transformar la atribución de externa-estable a una donde el proceso personal (preparación, estrategia) sea reconocido como variable relevante.</div></div>
+      <button class="retry" onclick="reset('c3','cp3')">↩ Ver cómo responden las otras opciones</button>
+    </div>
+    <div class="fb" id="c3-C">
+      <div class="fb-card fb-tip">
+        <div class="fb-hdr">⚠️ Opción C · Normaliza la dificultad sin trabajar la atribución</div>
+        <div class="fb-body">
+          <div class="fq">«La dificultad es parte del proceso. Necesitas ir acostumbrándote a exámenes exigentes.»</div>
+          <p>Tiene cierta validez contextual, pero no cuestiona en ningún momento la atribución externa del estudiante. Le dice que aprenda a vivir con la dificultad, no que su preparación puede marcar la diferencia. Además, puede interpretarse como una respuesta defensiva del docente hacia su propia prueba.</p>
+          <ul class="il">
+            <li>No introduce evidencia de que la preparación influye en el resultado.</li>
+            <li>No activa ningún proceso de reflexión sobre el método de estudio.</li>
+            <li>Puede percibirse como falta de empatía o como justificación del examen.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Introduce la variabilidad de resultados del grupo como evidencia para reintroducir la agencia del estudiante.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Reintroducir la agencia personal mediante la evidencia de que dentro de la misma dificultad, el proceso de preparación sí marca diferencias.</div></div>
+      <button class="retry" onclick="reset('c3','cp3')">↩ Intentar con otra respuesta</button>
+    </div>
+  </div>
+
+  <!-- ── CASO 4 ── -->
+  <div class="sw" id="c4">
+    <div class="sc-head">
+      <div class="atags"><span class="atag ext">Externo</span><span class="atag uns">Inestable</span></div>
+      <div class="sc-title">Mala suerte · "Me tocaron los temas que menos sabía"</div>
+      <div class="sc-desc">El estudiante atribuye el fracaso al azar. Causa externa e inestable. Puede parecer inofensiva, pero bloquea cualquier aprendizaje del proceso: si fue suerte, no hay nada que analizar.</div>
+    </div>
+    <div class="squo">
+      <div class="sav">🧑‍🎓</div>
+      <div class="squo-t"><strong>"Tuve mala suerte, me cayeron justo los temas que menos había repasado."</strong>Externaliza la responsabilidad en el azar. La relación percibida entre preparación y resultado desaparece.</div>
+    </div>
+    <div class="cbox" id="cp4">
+      <h3>¿Cómo distingues lo que es azar de lo que no lo es?</h3>
+      <div class="copts">
+        <button class="copt" onclick="choose('c4','A','cp4')"><span class="ol">A</span>«Es frustrante cuando pasa eso. A veces los exámenes no reflejan bien lo que el estudiante realmente sabe y puede hacer.»</button>
+        <button class="copt" onclick="choose('c4','B','cp4')"><span class="ol">B</span>«La mala suerte existe, pero si hubieras cubierto el temario de forma más homogénea, eso habría influido mucho menos en el resultado.»</button>
+        <button class="copt" onclick="choose('c4','C','cp4')"><span class="ol">C</span>«Para el próximo, asegúrate de repasar todos los temas por igual y no apostar solo por los que crees que van a entrar.»</button>
+      </div>
+    </div>
+    <div class="fb" id="c4-A">
+      <div class="fb-card fb-wrong">
+        <div class="fb-hdr">❌ Opción A · Valida la atribución azarosa completamente</div>
+        <div class="fb-body">
+          <div class="fq">«A veces los exámenes no reflejan bien lo que el estudiante realmente sabe.»</div>
+          <p>Con buena intención empática, esta respuesta confirma que el problema fue externo (el examen) y azaroso (qué temas salieron). El estudiante concluye que su preparación no es lo que determinó el resultado, y que la próxima vez dependerá igualmente de la suerte. Esto genera <strong>indefensión aprendida</strong> (Maier y Seligman, 1976).</p>
+          <ul class="il">
+            <li>Destruye la relación percibida entre preparación y resultado.</li>
+            <li>Los próximos exámenes se vivirán como lotería: alta ansiedad e incertidumbre.</li>
+            <li>No ofrece ninguna información sobre qué mejorar.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Reconoce el componente azaroso pero lo delimita, mostrando que la cobertura homogénea del temario lo habría minimizado.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Separar analíticamente el azar real (menor) del proceso de preparación (mayor y controlable), restableciendo la percepción de control.</div></div>
+      <button class="retry" onclick="reset('c4','cp4')">↩ Intentar con otra respuesta</button>
+    </div>
+    <div class="fb" id="c4-B">
+      <div class="good-banner">✅ ¡Correcto! Esta respuesta disocia con precisión el azar de la preparación.</div>
+      <div class="fb-card fb-ok">
+        <div class="fb-hdr">✅ Opción B · Reconoce el azar pero lo delimita</div>
+        <div class="fb-body">
+          <div class="fq">«La mala suerte existe, pero si hubieras cubierto el temario de forma más homogénea, eso habría influido mucho menos.»</div>
+          <p>La estructura es elegante: <strong>(1)</strong> valida que el azar existe (honestidad, no invalida al estudiante), <strong>(2)</strong> cuantifica implícitamente el componente azaroso (influyó, pero no tanto), <strong>(3)</strong> señala la decisión de preparación concreta que habría reducido ese azar. El estudiante puede hacer algo con esto.</p>
+          <ul class="il">
+            <li>No niega la percepción del estudiante, la matiza.</li>
+            <li>Identifica la variable controlable (distribución del estudio) sin moralizar.</li>
+            <li>Restaura la relación entre preparación y resultado.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Diferenciar el componente azaroso real (menor) del componente de preparación (mayor y controlable). Restablecer la percepción de que las decisiones de estudio influyen en el resultado.</div></div>
+      <button class="retry" onclick="reset('c4','cp4')">↩ Ver cómo responden las otras opciones</button>
+    </div>
+    <div class="fb" id="c4-C">
+      <div class="fb-card fb-tip">
+        <div class="fb-hdr">⚠️ Opción C · Prescriptiva pero sin trabajar la atribución</div>
+        <div class="fb-body">
+          <div class="fq">«Para el próximo, asegúrate de repasar todos los temas por igual y no apostar por los que crees que van a entrar.»</div>
+          <p>Da una instrucción útil, pero no cuestiona la premisa del estudiante: que el resultado dependió de la suerte. Al no abordar la atribución, el estudiante puede seguir creyendo que hay azar en el proceso aunque siga el consejo. La instrucción sin el trabajo atribucional tiene efecto limitado.</p>
+          <ul class="il">
+            <li>La instrucción es correcta pero flotante: no está anclada en una atribución más útil.</li>
+            <li>No analiza la relación entre preparación homogénea y reducción del efecto del azar.</li>
+            <li>El estudiante podría seguir el consejo y, si vuelve a tener mala suerte, abandonar.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Reconoce el azar, lo delimita y señala la variable controlable que lo habría reducido. Trabaja la atribución antes de dar la instrucción.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Separar azar de preparación para que el estudiante recupere la percepción de control sobre los resultados.</div></div>
+      <button class="retry" onclick="reset('c4','cp4')">↩ Intentar con otra respuesta</button>
+    </div>
+  </div>
+
+  <!-- ── CASO 5 ── -->
+  <div class="sw" id="c5">
+    <div class="sc-head">
+      <div class="atags"><span class="atag ext">Externo</span><span class="atag uns">Inestable</span></div>
+      <div class="sc-title">Buena suerte · "Me tocaron los temas que había repasado"</div>
+      <div class="sc-desc">El estudiante aprueba con un 8,5 pero atribuye el éxito al azar. Esta atribución en el éxito es igualmente problemática: impide que el logro consolide la autoeficacia.</div>
+    </div>
+    <div class="squo">
+      <div class="sav">🧑‍🎓</div>
+      <div class="squo-t"><strong>"Tuve suerte, me tocaron justo los temas que más había repasado."</strong>Si el éxito fue azar, el siguiente examen seguirá siendo imprevisible. La autoconfianza no se consolida.</div>
+    </div>
+    <div class="cbox" id="cp5">
+      <h3>¿Cómo consolidas la autoeficacia de este estudiante?</h3>
+      <div class="copts">
+        <button class="copt" onclick="choose('c5','A','cp5')"><span class="ol">A</span>«¡Estupendo! Ahora tienes que mantenerlo. Para el siguiente examen procura cubrir todo el temario con igual profundidad.»</button>
+        <button class="copt" onclick="choose('c5','B','cp5')"><span class="ol">B</span>«Puede que la coincidencia ayudó, pero si resolviste bien esas preguntas fue porque las comprendías. Eso no es azar.»</button>
+        <button class="copt" onclick="choose('c5','C','cp5')"><span class="ol">C</span>«La suerte en los exámenes existe, claro. Lo importante es que ahora ya sabes cómo tienes que prepararte para el próximo.»</button>
+      </div>
+    </div>
+    <div class="fb" id="c5-A">
+      <div class="fb-card fb-tip">
+        <div class="fb-hdr">⚠️ Opción A · Celebra sin internalizar el éxito</div>
+        <div class="fb-body">
+          <div class="fq">«¡Estupendo! Ahora tienes que mantenerlo. Procura cubrir todo el temario con igual profundidad.»</div>
+          <p>La instrucción es correcta pero no aborda la atribución externa del estudiante. Al no cuestionar que «fue suerte», el éxito no refuerza la autoeficacia. La felicitación pasa por alto la creencia central: el estudiante sale pensando que fue un acierto del azar que deberá repetir de alguna manera.</p>
+          <ul class="il">
+            <li>El éxito no consolida la autoconfianza si no se internaliza.</li>
+            <li>El próximo examen seguirá siendo percibido como incierto.</li>
+            <li>Pierde la oportunidad de reforzar la relación estudio-comprensión-resultado.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Reconoce el contexto favorable pero atribuye el resultado a la comprensión real del contenido, que sí es controlable y repetible.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Internalizar el éxito: transferir la causa del azar a la comprensión y preparación para consolidar la autoeficacia.</div></div>
+      <button class="retry" onclick="reset('c5','cp5')">↩ Intentar con otra respuesta</button>
+    </div>
+    <div class="fb" id="c5-B">
+      <div class="good-banner">✅ ¡Muy bien! Esta respuesta consolida la autoeficacia de forma precisa.</div>
+      <div class="fb-card fb-ok">
+        <div class="fb-hdr">✅ Opción B · Internaliza el éxito sin negar el contexto</div>
+        <div class="fb-body">
+          <div class="fq">«Puede que la coincidencia ayudó, pero si resolviste bien esas preguntas fue porque las comprendías. Eso no es azar.»</div>
+          <p>Usa la estructura <em>concesión + corrección atribucional</em>: reconoce que el contexto puede favorecer, pero separa con precisión lo que es comprensión real. El éxito atribuido a factores internos-controlables genera <strong>orgullo</strong>, que Weiner identifica como el predictor más potente de persistencia futura.</p>
+          <ul class="il">
+            <li>El logro queda vinculado a la comprensión, no al azar.</li>
+            <li>El orgullo basado en logro propio aumenta la expectativa de éxito futuro.</li>
+            <li>El estudiante puede esperar replicar el resultado porque depende de él.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Trasladar la atribución del éxito de externa-inestable (azar) a interna-controlable (comprensión, preparación). Esto consolida la autoeficacia y predice mayor persistencia ante nuevos retos.</div></div>
+      <button class="retry" onclick="reset('c5','cp5')">↩ Ver cómo responden las otras opciones</button>
+    </div>
+    <div class="fb" id="c5-C">
+      <div class="fb-card fb-wrong">
+        <div class="fb-hdr">❌ Opción C · Valida la suerte e instruye sin internalizar</div>
+        <div class="fb-body">
+          <div class="fq">«La suerte en los exámenes existe, claro. Lo importante es que ahora ya sabes cómo prepararte.»</div>
+          <p>Confirma que hubo suerte y luego salta a una instrucción desconectada. El estudiante registra dos mensajes contradictorios: «el éxito fue suerte» y «prepárate bien». Si fue suerte, prepararse bien no garantiza el mismo resultado. La instrucción pierde toda su potencia sobre una atribución azarosa confirmada.</p>
+          <ul class="il">
+            <li>Valida explícitamente la atribución externa que queremos corregir.</li>
+            <li>La instrucción posterior queda sin fundamento atribucional.</li>
+            <li>La autoeficacia no se consolida: el próximo examen sigue siendo percibido como imprevisible.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Distingue con precisión el contexto favorable de la comprensión real del contenido, internalizando el mérito del estudiante.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Consolidar la autoeficacia vinculando el éxito a factores internos y controlables (comprensión, preparación).</div></div>
+      <button class="retry" onclick="reset('c5','cp5')">↩ Intentar con otra respuesta</button>
+    </div>
+  </div>
+
+  <!-- ── CASO 6 ── -->
+  <div class="sw" id="c6">
+    <div class="sc-head">
+      <div class="atags"><span class="atag int">Interno</span><span class="atag sta">Estable</span></div>
+      <div class="sc-title">Talento fijo en el éxito · "Es que se me da bien"</div>
+      <div class="sc-desc">El estudiante obtiene un 9 y lo atribuye a su talento innato. Internamente estable. Parece positivo, pero genera una identidad frágil: cuando llegue la primera dificultad real, la interpretará como señal de que «ya no es tan bueno».</div>
+    </div>
+    <div class="squo">
+      <div class="sav">🧑‍🎓</div>
+      <div class="squo-t"><strong>"Es que soy bueno en esto. Las matemáticas siempre se me han dado bien."</strong>La identidad de «bueno en mates» funciona hasta que aparece la primera dificultad real. Entonces todo se derrumba.</div>
+    </div>
+    <div class="cbox" id="cp6">
+      <h3>¿Cómo refuerzas el éxito sin alimentar mentalidad fija?</h3>
+      <div class="copts">
+        <button class="copt" onclick="choose('c6','A','cp6')"><span class="ol">A</span>«Se nota que tienes aptitud para este campo. Ese talento es una ventaja que tienes que aprovechar bien en tu carrera.»</button>
+        <button class="copt" onclick="choose('c6','B','cp6')"><span class="ol">B</span>«Y sería interesante analizar qué estrategias usas, porque se nota el trabajo detrás. ¿Qué hiciste diferente esta vez?»</button>
+        <button class="copt" onclick="choose('c6','C','cp6')"><span class="ol">C</span>«¡Muy bien! Ahora el reto es mantener este nivel cuando los temas se pongan más complejos en los próximos cursos.»</button>
+      </div>
+    </div>
+    <div class="fb" id="c6-A">
+      <div class="fb-card fb-wrong">
+        <div class="fb-hdr">❌ Opción A · Elogio de capacidad fija · Efecto boomerang</div>
+        <div class="fb-body">
+          <div class="fq">«Se nota que tienes aptitud para este campo. Ese talento es una ventaja que tienes que aprovechar.»</div>
+          <p>Los estudios clásicos de Dweck (1999) demostraron que elogiar el talento o la aptitud innata tiene <strong>efecto boomerang</strong>: el estudiante elegirá tareas más fáciles en el futuro para proteger la imagen de «talentoso». Además, construye una identidad que depende de seguir siendo brillante, lo que hace muy difícil pedir ayuda o admitir dificultad.</p>
+          <ul class="il">
+            <li>El estudiante elige tareas fáciles para no evidenciar que «el talento falla».</li>
+            <li>La primera dificultad real se interpreta como señal de que el talento era una ilusión.</li>
+            <li>Genera ansiedad de rendimiento: hay que seguir siendo «el bueno en mates».</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Redirige hacia las estrategias utilizadas (proceso controlable) en lugar de al talento innato (rasgo fijo). La pregunta activa la reflexión metacognitiva.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Evitar la mentalidad fija incluso en el éxito. El elogio debe atribuirse al proceso para consolidar una identidad de aprendiz en crecimiento, no de persona con talento estático.</div></div>
+      <button class="retry" onclick="reset('c6','cp6')">↩ Intentar con otra respuesta</button>
+    </div>
+    <div class="fb" id="c6-B">
+      <div class="good-banner">✅ ¡Excelente! Estás promoviendo una identidad de aprendiz, no de talentoso.</div>
+      <div class="fb-card fb-ok">
+        <div class="fb-hdr">✅ Opción B · Elogio procesual · Activa metacognición</div>
+        <div class="fb-body">
+          <div class="fq">«Y sería interesante analizar qué estrategias usas, porque se nota el trabajo detrás. ¿Qué hiciste diferente esta vez?»</div>
+          <p>Dweck denomina esto <strong>elogio procesual</strong>: atribuye el éxito a factores controlables y dinámicos (estrategia, trabajo). La pregunta final convierte el éxito en un objeto de análisis metacognitivo: el estudiante reflexiona sobre qué hizo y puede replicarlo o mejorarlo.</p>
+          <ul class="il">
+            <li>El éxito se percibe como resultado del proceso, no del talento fijo.</li>
+            <li>Ante una dificultad futura: «¿qué estrategia uso?», no «¿soy suficientemente bueno?».</li>
+            <li>Construye una identidad de aprendiz resistente al fracaso puntual.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Consolidar la autoeficacia basada en el proceso (controlable, desarrollable) en lugar de en el talento fijo (inmutable). Prepara al estudiante para afrontar retos más difíciles sin colapso motivacional.</div></div>
+      <button class="retry" onclick="reset('c6','cp6')">↩ Ver cómo responden las otras opciones</button>
+    </div>
+    <div class="fb" id="c6-C">
+      <div class="fb-card fb-tip">
+        <div class="fb-hdr">⚠️ Opción C · Orienta hacia el futuro sin trabajar la atribución</div>
+        <div class="fb-body">
+          <div class="fq">«Ahora el reto es mantener este nivel cuando los temas se pongan más complejos.»</div>
+          <p>No refuerza el talento fijo explícitamente, lo cual es positivo. Pero tampoco corrige la atribución del estudiante («soy bueno en esto»). La frase «mantener este nivel» puede incluso reforzar la idea de que hay un nivel fijo que conservar, en lugar de un proceso de mejora continua. Además, puede generar ansiedad anticipatoria sobre los temas difíciles futuros.</p>
+          <ul class="il">
+            <li>No trabaja la atribución al talento fijo que el estudiante verbalizó.</li>
+            <li>«Mantener el nivel» puede leerse como una amenaza de pérdida, no como crecimiento.</li>
+            <li>Pierde la oportunidad de activar la reflexión metacognitiva sobre el proceso.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb-card fb-right"><div class="fb-hdr">✅ La respuesta más eficaz es la B</div><div class="fb-body">Reconoce el trabajo detrás del resultado y activa la reflexión sobre las estrategias utilizadas, consolidando el proceso en lugar del talento.</div></div>
+      <div class="fb-card fb-obj"><div class="fb-hdr">🎯 Objetivo psicológico</div><div class="fb-body">Elogiar el proceso para consolidar mentalidad de crecimiento. El éxito debe atribuirse a lo que el estudiante hizo, no a lo que «es».</div></div>
+      <button class="retry" onclick="reset('c6','cp6')">↩ Intentar con otra respuesta</button>
+    </div>
+  </div>
+
+  <div class="footer">Basado en la Teoría Atribucional de Bernard Weiner (1985) · Universidad Francisco de Vitoria</div>
+</div>
+</div>
+
+<!-- ══════════════════ TAB 2: DWECK FLASHCARDS ══════════════════ -->
+<div class="tc" id="tab-dweck">
+<div class="main">
+  <div class="banner">
+    <div class="chip">Carol Dweck · Stanford · Mindset Theory</div>
+    <h2>Flashcards · ¿Fijo o de crecimiento?</h2>
+    <p>Cada tarjeta presenta un escenario real de aula universitaria. Identifica si refleja mindset fijo o de crecimiento —o elige cuál de dos respuestas docentes promueve mejor la mentalidad correcta. Después, da la vuelta para ver la explicación.</p>
+  </div>
+
+  <div class="fc-progress">
+    <div class="fc-prog-bar"><div class="fc-prog-fill" id="fc-bar" style="width:0%"></div></div>
+    <div class="fc-prog-text" id="fc-prog-txt">Tarjeta 1 de 9</div>
+  </div>
+
+  <div class="fc-deck" id="fc-deck"></div>
+
+  <div class="fc-nav">
+    <button class="fc-nav-btn" id="fc-prev" onclick="fcNav(-1)" disabled>← Anterior</button>
+    <button class="fc-flip-btn hidden" id="fc-flip-btn" onclick="fcFlip()">↩ Ver respuesta</button>
+    <button class="fc-nav-btn" id="fc-next" onclick="fcNav(1)">Siguiente →</button>
+  </div>
+
+  <div class="footer" style="margin-top:28px">Basado en Dweck, C.S. (1999). Self-theories · Universidad Francisco de Vitoria</div>
+</div>
+</div>
+
+<!-- ══════════════════ TAB 3: DIAGNÓSTICO MOTIVACIONAL ══════════════════ -->
+<div class="tc" id="tab-motiv">
+<div class="main">
+  <div class="banner">
+    <div class="chip">Ruiz, 2020 · Wigfield &amp; Eccles · Diagnóstico de motivación</div>
+    <h2>¿Cuál es el problema motivacional?</h2>
+    <p>La motivación depende de dos variables: el <strong>valor</strong> que el estudiante atribuye a la tarea y sus <strong>expectativas</strong> de poder superarla. Practica aplicando este modelo: lee cada caso, recorre el árbol diagnóstico y contrasta tu razonamiento con el análisis teórico.</p>
+  </div>
+
+  <div class="fw-mini">
+    <div class="fw-mini-item fw-mini-v">
+      <div class="fw-mini-icon">💎</div>
+      <div class="fw-mini-title">Valor subjetivo</div>
+      <div class="fw-mini-desc">¿Le importa esta tarea? ¿Entiende para qué sirve? ¿Le parece interesante per se?</div>
+    </div>
+    <div class="fw-mini-item fw-mini-e">
+      <div class="fw-mini-icon">🎯</div>
+      <div class="fw-mini-title">Expectativas de éxito</div>
+      <div class="fw-mini-desc">¿Cree que puede lograrlo? ¿Sabe qué se espera de él/ella? ¿Confía en sus capacidades?</div>
+    </div>
+  </div>
+
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;">Selecciona un caso</p>
+  <div class="dt-cases">
+    <button class="dt-pill on" onclick="dtCase('sara',this)">
+      <div class="dt-pill-name">Sara</div>
+      <div class="dt-pill-sub">Biología · 2.º año</div>
+      <div class="dt-pill-problem" style="background:#e8f0fa;color:#1a3a7a">¿Qué falla aquí?</div>
+    </button>
+    <button class="dt-pill" onclick="dtCase('diego',this)">
+      <div class="dt-pill-name">Diego</div>
+      <div class="dt-pill-sub">Derecho · 1.º año</div>
+      <div class="dt-pill-problem" style="background:#f0e8fa;color:#3a1a7a">¿Qué falla aquí?</div>
+    </button>
+    <button class="dt-pill" onclick="dtCase('monica',this)">
+      <div class="dt-pill-name">Mónica</div>
+      <div class="dt-pill-sub">ADE · 3.º año</div>
+      <div class="dt-pill-problem" style="background:#faf5e8;color:#6a5a10">¿Qué falla aquí?</div>
+    </button>
+    <button class="dt-pill" onclick="dtCase('ruben',this)">
+      <div class="dt-pill-name">Rubén</div>
+      <div class="dt-pill-sub">Comunicación · 1.º año</div>
+      <div class="dt-pill-problem" style="background:#faf0e8;color:#7a3a1a">¿Qué falla aquí?</div>
+    </button>
+  </div>
+
+  <!-- ── CASE: SARA ── -->
+  <div class="dt-case on" id="dt-sara">
+    <div class="scenario-panel">
+      <div class="sp-label">Caso 1</div>
+      <div class="sp-name">Sara · Biología, 2.º año</div>
+      <div class="sp-context">Situación: primera tutoría del cuatrimestre, semana 5.</div>
+      <div class="sp-quote">
+        Sara tiene un expediente excelente: 8,2 de media. En la tutoría le comenta al docente: <strong>«Estudio, apruebo y sigo. Pero sinceramente no entiendo por qué tenemos que saber todo el ciclo de Krebs con ese nivel de detalle. ¿Dónde voy a necesitar eso yo como bióloga?»</strong> Cuando el docente le pregunta si le interesa la bioquímica, responde: «No especialmente. La aprendo porque hay que saberla.»
+      </div>
+    </div>
+    <div class="dt-path" id="path-sara">
+
+      <div class="dt-node visible" id="sara-q1">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 1 · Primera ramificación del modelo</div>
+          <div class="dt-q-text">Aplicando el modelo Valor × Expectativa, ¿cuál es la dimensión problemática en el caso de Sara?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('sara',1,'A',this)">
+              <strong>Expectativas</strong><br>
+              <span style="font-size:.8rem">Sara no cree ser capaz de superar la asignatura</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('sara',1,'B',this)">
+              <strong>Valor subjetivo</strong><br>
+              <span style="font-size:.8rem">Sara no otorga valor al aprendizaje de este contenido</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="sara-1-A-fb">
+            ❌ <strong>Reanaliza el caso.</strong> Sara tiene un 8,2 de media: claramente es capaz de superar las tareas. No hay ninguna señal de bloqueo, miedo al fracaso ni baja autoeficacia. El problema no está en si cree que puede, sino en si cree que merece la pena.
+            <br><button class="dt-retry" onclick="dtRetry('sara',1)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="sara-c1"></div>
+
+      <div class="dt-node" id="sara-q2">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 2 · Tipo de valor</div>
+          <div class="dt-q-text">El valor subjetivo tiene dos dimensiones. ¿Cuál es el problema específico de Sara?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('sara',2,'A',this)">
+              <strong>Valor intrínseco bajo</strong><br>
+              <span style="font-size:.8rem">El contenido no le resulta interesante per se</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('sara',2,'B',this)">
+              <strong>Valor extrínseco bajo</strong><br>
+              <span style="font-size:.8rem">No percibe utilidad o relevancia funcional del contenido</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="sara-2-A-fb">
+            ⚠️ <strong>Casi, pero no del todo.</strong> Sara dice «no me interesa especialmente», lo que apunta al valor intrínseco. Sin embargo, la queja central es «¿dónde voy a necesitar esto yo como bióloga?» — eso señala directamente la falta de utilidad percibida. El problema dominante es extrínseco: no ve para qué le sirve este conocimiento en su vida profesional real.
+            <br><button class="dt-retry" onclick="dtRetry('sara',2)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="sara-c2"></div>
+
+      <div class="dt-node" id="sara-q3">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 3 · Estrategia de intervención</div>
+          <div class="dt-q-text">¿Qué estrategia docente sería más eficaz para el problema motivacional de Sara?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('sara',3,'A',this)">
+              <strong>A</strong><br>
+              <span style="font-size:.8rem">Hacer las clases más dinámicas y con más actividades para que el contenido resulte más entretenido</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('sara',3,'B',this)">
+              <strong>B</strong><br>
+              <span style="font-size:.8rem">Exponer explícitamente la utilidad del ciclo de Krebs en diagnóstico clínico, farmacología o biotecnología; usar casos profesionales reales</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="sara-3-A-fb">
+            ❌ <strong>Confunde interesante con divertido.</strong> Dewey (1913) y Ruiz (2020) alertan específicamente de esta trampa: si lo que hace la actividad «entretenida» no está vinculado al contenido, el foco de atención se desplaza y el aprendizaje se deteriora. Además, Sara no se queja de aburrimiento — se queja de irrelevancia. Son problemas distintos que requieren intervenciones distintas.
+            <br><button class="dt-retry" onclick="dtRetry('sara',3)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="sara-c3"></div>
+
+      <div class="dt-node" id="sara-diag">
+        <div class="dt-diagnosis">
+          <div class="dt-diag-label">✅ Diagnóstico correcto</div>
+          <div class="dt-diag-title">Valor extrínseco bajo · Motivación instrumental ausente</div>
+          <div class="dt-diag-sub">Sara tiene alta autoeficacia y alto rendimiento, pero su aprendizaje no tiene significado funcional. Estudia por obligación instrumental (el examen), no porque perciba que el conocimiento tenga relevancia real en su futura práctica como bióloga. Este patrón es especialmente peligroso: funciona mientras la presión externa existe, pero colapsa ante la primera dificultad o ante el fin del sistema de evaluaciones.</div>
+          <div class="dt-strats">
+            <div class="dt-strats-title">Estrategias indicadas (Ruiz, 2020)</div>
+            <div class="dt-strat-item"><strong>Exponer explícitamente la utilidad del aprendizaje</strong>Conectar el ciclo de Krebs con errores metabólicos congénitos, diagnóstico por biomarcadores o desarrollo de fármacos. Responder antes de que la pregunta se formule.</div>
+            <div class="dt-strat-item"><strong>Conectar con contextos donde se refleje la utilidad</strong>Usar casos clínicos o biotecnológicos reales donde el docente demuestre el conocimiento en acción, no solo lo declare relevante.</div>
+            <div class="dt-strat-item"><strong>Actividades que transciendan el aula</strong>Proyectos con impacto real (laboratorios externos, publicaciones divulgativas) que conecten el aprendizaje con el ejercicio profesional antes de graduarse.</div>
+          </div>
+          <div class="dt-model-label">Modelo aplicado: Wigfield y Eccles (2000) · Dimensión de valor extrínseco (utilidad). La motivación y el rendimiento mantienen una relación de reciprocidad, pero el rendimiento sin valor percibido no garantiza persistencia a largo plazo (Ruiz, 2020).</div>
+          <button class="dt-restart" onclick="dtRestart('sara')">↩ Reiniciar caso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CASE: DIEGO ── -->
+  <div class="dt-case" id="dt-diego">
+    <div class="scenario-panel">
+      <div class="sp-label">Caso 2</div>
+      <div class="sp-name">Diego · Derecho, 1.º año</div>
+      <div class="sp-context">Situación: semana de exámenes parciales, despacho del docente.</div>
+      <div class="sp-quote">
+        Diego llega al despacho angustiado. Participa en todas las clases, lee artículos jurídicos por curiosidad, pregunta más que ningún otro estudiante. <strong>«Es que los exámenes escritos se me dan fatal. Por mucho que sepa, cuando me siento delante del folio me bloqueo y se me va todo. Ya me pasó en el instituto. Creo que soy de los que saben pero no saben examinarse.»</strong>
+      </div>
+    </div>
+    <div class="dt-path" id="path-diego">
+
+      <div class="dt-node visible" id="diego-q1">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 1 · Primera ramificación del modelo</div>
+          <div class="dt-q-text">¿Cuál es la dimensión problemática en el caso de Diego?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('diego',1,'A',this)">
+              <strong>Valor subjetivo bajo</strong><br>
+              <span style="font-size:.8rem">Diego no valora suficientemente la asignatura</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('diego',1,'B',this)">
+              <strong>Expectativas de éxito bajas</strong><br>
+              <span style="font-size:.8rem">Diego no confía en que podrá tener éxito en la tarea evaluativa</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="diego-1-A-fb">
+            ❌ <strong>Reanaliza el caso.</strong> Diego lee artículos por curiosidad, participa más que nadie, va al despacho del docente por propia iniciativa. Son indicadores inequívocos de alto valor intrínseco hacia el Derecho. El problema no es que no le importe, es exactamente lo contrario: le importa tanto que la posibilidad de fracasar en el examen le paraliza.
+            <br><button class="dt-retry" onclick="dtRetry('diego',1)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="diego-c1"></div>
+
+      <div class="dt-node" id="diego-q2">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 2 · Tipo de problema de expectativas</div>
+          <div class="dt-q-text">Las expectativas bajas pueden tener dos orígenes distintos. ¿Cuál aplica al caso de Diego?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('diego',2,'A',this)">
+              <strong>Percepción de tarea difícil</strong><br>
+              <span style="font-size:.8rem">Diego cree que los exámenes son objetivamente muy difíciles</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('diego',2,'B',this)">
+              <strong>Autoeficacia específica baja</strong><br>
+              <span style="font-size:.8rem">Diego no confía en su capacidad personal para rendir en el formato de examen escrito</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="diego-2-A-fb">
+            ⚠️ <strong>Parcialmente correcto, pero hay un matiz clave.</strong> Diego no dice que el examen sea difícil para todo el mundo — dice que <em>a él</em> se le da mal. La creencia es sobre sí mismo («soy de los que no saben examinarse»), no sobre la tarea. Eso es autoeficacia baja específica para un formato evaluativo concreto, no percepción de dificultad objetiva de la tarea.
+            <br><button class="dt-retry" onclick="dtRetry('diego',2)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="diego-c2"></div>
+
+      <div class="dt-node" id="diego-q3">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 3 · Estrategia de intervención</div>
+          <div class="dt-q-text">¿Qué combinación de estrategias sería más eficaz para Diego?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('diego',3,'A',this)">
+              <strong>A</strong><br>
+              <span style="font-size:.8rem">Decirle que los exámenes no son tan difíciles y que con su nivel de interés seguro que le irá bien</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('diego',3,'B',this)">
+              <strong>B</strong><br>
+              <span style="font-size:.8rem">Ofrecer simulacros de examen de bajo riesgo + enseñarle estrategias específicas para afrontar el formato escrito (estructura de respuesta, gestión del tiempo, técnicas ante el bloqueo)</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="diego-3-A-fb">
+            ❌ <strong>El optimismo sin base concreta no modifica la autoeficacia.</strong> Bandura (1997) establece que la autoeficacia se construye principalmente a través de <em>experiencias de dominio</em> (hacer la tarea y tener éxito), no de reaseguramientos verbales. Decirle «seguro que te irá bien» sin darle herramientas concretas no cambia la creencia de Diego — y si suspende de nuevo, la confirma.
+            <br><button class="dt-retry" onclick="dtRetry('diego',3)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="diego-c3"></div>
+
+      <div class="dt-node" id="diego-diag">
+        <div class="dt-diagnosis">
+          <div class="dt-diag-label">✅ Diagnóstico correcto</div>
+          <div class="dt-diag-title">Autoeficacia específica baja · Desconexión interés–rendimiento formal</div>
+          <div class="dt-diag-sub">Diego presenta el patrón de alta motivación intrínseca + baja expectativa de rendimiento en el formato evaluativo concreto. Es un patrón relativamente frecuente en primero: estudiantes con genuino interés intelectual que tienen una historia de fracasos en exámenes escritos que ha construido una creencia de incapacidad específica para ese formato. El riesgo es que el sistema acabe expulsando a personas con alto potencial.</div>
+          <div class="dt-strats">
+            <div class="dt-strats-title">Estrategias indicadas (Ruiz, 2020)</div>
+            <div class="dt-strat-item"><strong>Oportunidades de éxito tempranas y de bajo riesgo</strong>Simulacros de examen parciales (sin nota real) donde Diego pueda experimentar el formato sin las consecuencias. El éxito en estos contextos reconstruye la autoeficacia (Schunk, 1989).</div>
+            <div class="dt-strat-item"><strong>Facilitar claves para afrontar la tarea</strong>Estrategias explícitas para el formato: cómo estructurar una respuesta jurídica, cómo gestionar el tiempo, qué hacer cuando se produce el bloqueo. El conocimiento del procedimiento reduce la ansiedad.</div>
+            <div class="dt-strat-item"><strong>Ajustar la percepción de dificultad</strong>Descomponer el examen en sus componentes (identificar la norma, aplicarla al caso, argumentar) hace que Diego vea que ya domina cada parte por separado.</div>
+          </div>
+          <div class="dt-model-label">Modelo aplicado: Bandura (1997) · Autoeficacia específica de tarea. Las expectativas de éxito se construyen principalmente mediante experiencias de dominio, no mediante reaseguramientos verbales (Ruiz, 2020).</div>
+          <button class="dt-restart" onclick="dtRestart('diego')">↩ Reiniciar caso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CASE: MÓNICA ── -->
+  <div class="dt-case" id="dt-monica">
+    <div class="scenario-panel">
+      <div class="sp-label">Caso 3</div>
+      <div class="sp-name">Mónica · ADE, 3.º año</div>
+      <div class="sp-context">Situación: entrega de trabajos, semana 10 del cuatrimestre.</div>
+      <div class="sp-quote">
+        Mónica entrega todos los trabajos, asiste a clase con regularidad y estudia con dedicación. En la evaluación continua, sus notas son irregulares sin una lógica aparente. Le comenta a una compañera: <strong>«El problema es que nunca sé si lo que hago está bien. El docente dice que valora 'la profundidad del análisis' y 'el pensamiento crítico', pero nadie me explica qué significa eso exactamente. Entrego, cruzo los dedos y espero.»</strong>
+      </div>
+    </div>
+    <div class="dt-path" id="path-monica">
+
+      <div class="dt-node visible" id="monica-q1">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 1 · Primera ramificación del modelo</div>
+          <div class="dt-q-text">¿Cuál es la dimensión problemática en el caso de Mónica?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('monica',1,'A',this)">
+              <strong>Valor subjetivo bajo</strong><br>
+              <span style="font-size:.8rem">Mónica no considera que la asignatura sea útil o importante</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('monica',1,'B',this)">
+              <strong>Expectativas de éxito bajas</strong><br>
+              <span style="font-size:.8rem">Mónica no sabe si puede tener éxito porque no sabe qué se espera de ella</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="monica-1-A-fb">
+            ❌ <strong>Reanaliza el caso.</strong> Mónica asiste, estudia y entrega. No hay ninguna señal de que no le importe la asignatura. El problema no es de valor — el problema es que aplica esfuerzo en una dirección que no sabe si es la correcta. «Cruzo los dedos y espero» describe incertidumbre sobre el resultado, no indiferencia hacia la tarea.
+            <br><button class="dt-retry" onclick="dtRetry('monica',1)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="monica-c1"></div>
+
+      <div class="dt-node" id="monica-q2">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 2 · Tipo de problema de expectativas</div>
+          <div class="dt-q-text">¿Cuál es el origen específico de las bajas expectativas de Mónica?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('monica',2,'A',this)">
+              <strong>Tarea demasiado difícil</strong><br>
+              <span style="font-size:.8rem">Mónica no tiene las capacidades necesarias para el nivel de la asignatura</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('monica',2,'B',this)">
+              <strong>Falta de claridad sobre criterios</strong><br>
+              <span style="font-size:.8rem">Mónica no sabe exactamente qué se evalúa ni hacia dónde dirigir su esfuerzo</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="monica-2-A-fb">
+            ❌ <strong>No hay evidencia de eso en el caso.</strong> Mónica es aplicada, estudia y entrega. Lo que dice no es «esto es muy difícil para mí» — dice «no sé qué es lo que se valora». La irregularidad de sus notas sin una lógica aparente es una señal clásica de falta de alineación entre lo que el estudiante cree que se evalúa y lo que realmente se evalúa. El problema es de información, no de capacidad.
+            <br><button class="dt-retry" onclick="dtRetry('monica',2)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="monica-c2"></div>
+
+      <div class="dt-node" id="monica-q3">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 3 · Estrategia de intervención</div>
+          <div class="dt-q-text">¿Qué sería más útil para el problema motivacional de Mónica?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('monica',3,'A',this)">
+              <strong>A</strong><br>
+              <span style="font-size:.8rem">Reducir la dificultad de los trabajos para que Mónica tenga más posibilidades de éxito</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('monica',3,'B',this)">
+              <strong>B</strong><br>
+              <span style="font-size:.8rem">Proporcionar una rúbrica detallada que describa qué significa «análisis profundo» y «pensamiento crítico» en términos concretos y observables</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="monica-3-A-fb">
+            ❌ <strong>Intervención equivocada.</strong> Reducir la dificultad no resuelve el problema de Mónica porque el problema no es la dificultad — es la ambigüedad. Además, Ruiz (2020) advierte que no se debe caer en la trampa de reducir sistemáticamente la exigencia: lo recomendable es mantener el nivel y ayudar al estudiante a alcanzarlo dándole herramientas (información sobre criterios, en este caso).
+            <br><button class="dt-retry" onclick="dtRetry('monica',3)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="monica-c3"></div>
+
+      <div class="dt-node" id="monica-diag">
+        <div class="dt-diagnosis">
+          <div class="dt-diag-label">✅ Diagnóstico correcto</div>
+          <div class="dt-diag-title">Expectativas bajas por ambigüedad evaluativa · Ansiedad de incertidumbre</div>
+          <div class="dt-diag-sub">Mónica tiene alto valor y alta capacidad, pero sus expectativas de éxito son bajas porque no puede formularlas: no sabe hacia dónde apuntar. «Cruzo los dedos» es la descripción exacta de la indefensión ante criterios opacos. Este patrón es distinto de la baja autoeficacia — Mónica cree que puede, pero no sabe qué. La intervención correcta no es cambiar la dificultad sino hacer los criterios de éxito explícitos, observables y operativos.</div>
+          <div class="dt-strats">
+            <div class="dt-strats-title">Estrategias indicadas (Ruiz, 2020)</div>
+            <div class="dt-strat-item"><strong>Explicitar los objetivos de aprendizaje y proporcionar rúbricas</strong>Traducir «pensamiento crítico» a comportamientos concretos: «identifica al menos dos supuestos implícitos», «contrasta con evidencia empírica», «reconoce limitaciones de su propio argumento». Mónica necesita saber exactamente qué significa tener éxito.</div>
+            <div class="dt-strat-item"><strong>Alinear actividades de aprendizaje con la evaluación</strong>Si en clase se trabaja el análisis de casos pero el examen pide memorización, Mónica no puede desarrollar expectativas realistas. La coherencia entre metodología y evaluación es la condición básica para que el esfuerzo tenga dirección.</div>
+            <div class="dt-strat-item"><strong>Facilitar claves para afrontar la tarea</strong>Ejemplos anotados de trabajos de años anteriores (con distintos niveles de desempeño) hacen tangible lo que la rúbrica describe en abstracto.</div>
+          </div>
+          <div class="dt-model-label">Modelo aplicado: Pintrich (2003b) · Relación entre claridad de objetivos y expectativas de éxito. Cuando el estudiante no entiende qué se espera de él, no puede desarrollar expectativas, lo que genera inseguridad y ansiedad (Ruiz, 2020).</div>
+          <button class="dt-restart" onclick="dtRestart('monica')">↩ Reiniciar caso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CASE: RUBÉN ── -->
+  <div class="dt-case" id="dt-ruben">
+    <div class="scenario-panel">
+      <div class="sp-label">Caso 4</div>
+      <div class="sp-name">Rubén · Comunicación, 1.º año</div>
+      <div class="sp-context">Situación: encuesta de satisfacción, final del primer cuatrimestre.</div>
+      <div class="sp-quote">
+        Rubén llegó a la universidad con mucha ilusión: siempre ha querido trabajar en medios. En la encuesta escribe: <strong>«Las clases son muy teóricas. Todo es 'esto tiene implicaciones para' pero nunca hacemos nada real. Entro, copio apuntes y salgo. Los temas se ven como flotando en el aire, sin aterrizar en ningún sitio. ¿Para qué estoy aquí si luego en el trabajo real no se usa nada de esto?»</strong>
+      </div>
+    </div>
+    <div class="dt-path" id="path-ruben">
+
+      <div class="dt-node visible" id="ruben-q1">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 1 · Primera ramificación del modelo</div>
+          <div class="dt-q-text">¿Cuál es la dimensión problemática en el caso de Rubén?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('ruben',1,'A',this)">
+              <strong>Expectativas de éxito bajas</strong><br>
+              <span style="font-size:.8rem">Rubén cree que no puede superar las exigencias de la asignatura</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('ruben',1,'B',this)">
+              <strong>Valor subjetivo bajo</strong><br>
+              <span style="font-size:.8rem">Rubén no percibe que el aprendizaje tenga valor ni relevancia para él</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="ruben-1-A-fb">
+            ❌ <strong>Reanaliza el caso.</strong> Rubén no dice que los exámenes le resulten difíciles, que se bloquee o que no sea capaz. De hecho, «entro, copio apuntes y salgo» sugiere que está siguiendo la asignatura sin problema. La queja central es «¿para qué?» — eso es un problema de valor percibido, no de expectativas de éxito.
+            <br><button class="dt-retry" onclick="dtRetry('ruben',1)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="ruben-c1"></div>
+
+      <div class="dt-node" id="ruben-q2">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 2 · Tipo de problema de valor</div>
+          <div class="dt-q-text">¿Cuál es la naturaleza específica del bajo valor percibido en Rubén?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('ruben',2,'A',this)">
+              <strong>Valor intrínseco bajo</strong><br>
+              <span style="font-size:.8rem">El contenido en sí le parece aburrido e irrelevante</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('ruben',2,'B',this)">
+              <strong>Valor extrínseco bajo</strong><br>
+              <span style="font-size:.8rem">No ve la utilidad práctica ni la conexión entre la teoría y el ejercicio profesional real</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="ruben-2-A-fb">
+            ⚠️ <strong>No exactamente.</strong> Rubén dice que le apasiona la comunicación y quiere trabajar en medios — el campo en sí le interesa. Lo que falla es la conexión entre lo que aprende en clase y ese ejercicio profesional que le motiva. «Flotando en el aire, sin aterrizar en ningún sitio» y «en el trabajo real no se usa nada de esto» apuntan al valor extrínseco (utilidad, aplicabilidad), no al interés per se por el campo.
+            <br><button class="dt-retry" onclick="dtRetry('ruben',2)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="ruben-c2"></div>
+
+      <div class="dt-node" id="ruben-q3">
+        <div class="dt-question">
+          <div class="dt-q-step">Paso 3 · Estrategia de intervención</div>
+          <div class="dt-q-text">¿Qué estrategia sería más eficaz para el caso de Rubén?</div>
+          <div class="dt-options">
+            <button class="dt-opt" onclick="dtAnswer('ruben',3,'A',this)">
+              <strong>A</strong><br>
+              <span style="font-size:.8rem">Al inicio de cada tema, dedicar 5 minutos a explicar verbalmente la importancia de esa teoría para el periodismo profesional</span>
+            </button>
+            <button class="dt-opt" onclick="dtAnswer('ruben',3,'B',this)">
+              <strong>B</strong><br>
+              <span style="font-size:.8rem">Diseñar un proyecto semestral donde los estudiantes produzcan contenido real (podcast, pieza periodística, campaña) aplicando los marcos teóricos, con audiencia real más allá del docente</span>
+            </button>
+          </div>
+          <div class="dt-inline-fb wrong" id="ruben-3-A-fb">
+            ⚠️ <strong>Útil, pero insuficiente.</strong> Explicar la importancia verbalmente es mejor que no hacerlo, pero Ruiz (2020) establece que el valor extrínseco se potencia mucho más cuando se demuestra mediante la acción, no solo se declara. Para Rubén, el problema no es de información («nadie me dijo para qué sirve»), es de experiencia («nunca hacemos nada real»). La intervención más potente conecta el aprendizaje con una aplicación real, no con una explicación verbal de por qué es aplicable.
+            <br><button class="dt-retry" onclick="dtRetry('ruben',3)">↩ Intentar de nuevo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-connector" id="ruben-c3"></div>
+
+      <div class="dt-node" id="ruben-diag">
+        <div class="dt-diagnosis">
+          <div class="dt-diag-label">✅ Diagnóstico correcto</div>
+          <div class="dt-diag-title">Valor extrínseco bajo · Desconexión teoría–práctica profesional</div>
+          <div class="dt-diag-sub">Rubén llegó con alta motivación intrínseca hacia la comunicación. Lo que se está erosionando no es su interés por el campo, sino su percepción de que lo que aprende en esta asignatura forma parte de ese campo. La teoría y la práctica profesional le parecen mundos separados, y el aprendizaje queda del lado de la teoría «que no se usa». Este es un patrón clásico de primer año: el desajuste entre la imagen profesional que el estudiante tenía y el enfoque académico que encuentra.</div>
+          <div class="dt-strats">
+            <div class="dt-strats-title">Estrategias indicadas (Ruiz, 2020)</div>
+            <div class="dt-strat-item"><strong>Actividades que transciendan el aula</strong>Proyectos con audiencia real, colaboraciones con medios, publicaciones externas. Cuando el resultado de la tarea tiene impacto más allá de la nota, el valor percibido se multiplica. Rubén necesita ver que lo que aprende «aterriza» en el mundo que le importa.</div>
+            <div class="dt-strat-item"><strong>Conectar con contextos donde se refleje la utilidad</strong>Usar piezas periodísticas reales para analizar los marcos teóricos en acción: ¿qué teoría explica por qué esta noticia funcionó? La teoría deja de ser abstracta cuando se lee el periódico de hoy con ella.</div>
+            <div class="dt-strat-item"><strong>Exponer explícitamente la utilidad en contextos profesionales</strong>Profesionales externos que cuenten cómo usan (implícita o explícitamente) esos marcos teóricos en su trabajo diario tienen un efecto de credibilidad que el docente solo no puede replicar.</div>
+          </div>
+          <div class="dt-model-label">Modelo aplicado: Wigfield y Eccles (2000) · Valor de utilidad. La motivación inicial alta se deteriora cuando el estudiante no percibe conexión entre el aprendizaje académico y las metas que lo trajeron a la universidad (Ruiz, 2020).</div>
+          <button class="dt-restart" onclick="dtRestart('ruben')">↩ Reiniciar caso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Basado en Ruiz, J. (2020). Motivación · Wigfield y Eccles (2000) · Bandura (1997) · Pintrich (2003) · Universidad Francisco de Vitoria</div>
+</div>
+</div>
+
+
+<script>
+/* ══ TABS ══ */
+function switchTab(id, btn){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ══ WEINER ══ */
+function showCase(id, btn){
+  document.querySelectorAll('.sw').forEach(w=>w.classList.remove('on'));
+  document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function choose(caseId, opt, promptId){
+  document.querySelectorAll('[id^="'+caseId+'-"]').forEach(f=>f.classList.remove('on'));
+  document.getElementById(promptId).style.display='none';
+  const fb=document.getElementById(caseId+'-'+opt);
+  if(fb) fb.classList.add('on');
+}
+function reset(caseId, promptId){
+  document.querySelectorAll('[id^="'+caseId+'-"]').forEach(f=>f.classList.remove('on'));
+  const p=document.getElementById(promptId);
+  p.style.display='block';
+  p.querySelectorAll('.copt').forEach(b=>{b.classList.remove('wrong','correct');b.disabled=false;});
+}
+
+/* ══ FLASHCARDS ══ */
+const fcData = [
+  {tag:'Identifica el mindset',tagColor:'#1a3a7a',tagBg:'#e8f0fa',scenario:'Una estudiante de tercer año, tras suspender el parcial de Fisiología con un 4,2, le dice a su compañero: <em>«No se me da la memorización. Siempre me ha costado más que a los demás. Creo que no estoy hecha para la Medicina.»</em>',question:'¿Qué mindset está expresando esta estudiante?',options:['Mindset fijo','Mindset de crecimiento'],correct:0,backIcon:'🔒',verdict:'Mindset fijo',verdictColor:'#b83232',exp:'La estudiante atribuye el fracaso a una limitación estable e innata («no se me da», «siempre me ha costado», «no estoy hecha»). Todas son señales de entity theory: la capacidad es un rasgo fijo que se tiene o no. La emoción de vergüenza y la extrapolación al futuro («no estoy hecha para») son consecuencias típicas de este mindset.',key:'Clave Dweck: cuando la dificultad se interpreta como evidencia de incapacidad innata, el estudiante abandona el reto para proteger su autoconcepto.'},
+  {tag:'Identifica el mindset',tagColor:'#1a6a3a',tagBg:'#e8faf0',scenario:'Un estudiante de primero, tras obtener un 5,5 en su primer examen universitario, escribe en su diario: <em>«No fue el resultado que quería, pero identifiqué que no distribuí bien el tiempo de estudio entre temas. Esta semana voy a usar un esquema diferente y dedicar más atención a los conceptos que se me atascaron.»</em>',question:'¿Qué mindset está expresando este estudiante?',options:['Mindset fijo','Mindset de crecimiento'],correct:1,backIcon:'🌱',verdict:'Mindset de crecimiento',verdictColor:'#1a6e42',exp:'El estudiante trata el resultado como información procesable, no como un veredicto sobre su capacidad. Identifica la variable específica que puede mejorar (distribución del tiempo), formula un plan concreto y mantiene expectativas positivas. Es el patrón de incremental theory: el rendimiento refleja el método actual, no la capacidad fija.',key:'Clave Dweck: la frustración funcional (vs. la vergüenza paralizante) indica que el estudiante percibe el fracaso como un problema a resolver, no como una identidad.'},
+  {tag:'Feedback docente',tagColor:'#3a1a7a',tagBg:'#f0e8fa',scenario:'Una estudiante entrega un trabajo con un análisis especialmente original y riguroso. Obtiene la nota más alta de la clase. El docente le devuelve el trabajo con un comentario.',question:'¿Qué comentario promueve mejor el mindset de crecimiento?',options:['«Eres brillante. Tienes una capacidad analítica excepcional para este tipo de trabajo.»','«Tu razonamiento en la sección 3 fue muy eficaz. La forma en que conectaste las dos teorías es el resultado de un análisis muy cuidadoso.»'],correct:1,backIcon:'✍️',verdict:'Opción B · Elogio procesual',verdictColor:'#1a6e42',exp:'La Opción A elogia la capacidad (fija): activa el miedo a no estar a la altura en el siguiente trabajo, lleva a elegir tareas más fáciles y crea ansiedad de rendimiento. La Opción B atribuye el éxito al proceso (identificable, replicable): el estudiante sabe qué hizo que funcionó y puede repetirlo. Los experimentos de Dweck (1999) mostraron que el elogio procesual aumenta la elección de tareas desafiantes posteriores.',key:'Regla práctica: elogia lo que el estudiante hizo (proceso), no lo que el estudiante es (rasgo).'},
+  {tag:'Identifica el mindset',tagColor:'#1a3a7a',tagBg:'#e8f0fa',scenario:'En un seminario, el profesor plantea una pregunta difícil y abierta. Un estudiante que suele destacar en los exámenes escritos se queda en silencio. Después de clase, le explica a un compañero: <em>«No respondo cuando no estoy seguro de tener la respuesta correcta. Si me equivoco delante de todos, van a pensar que no sé tanto como creen.»</em>',question:'¿Qué tipo de mindset y orientación motivacional refleja esta conducta?',options:['Mindset fijo + orientación al desempeño','Mindset de crecimiento + orientación al aprendizaje'],correct:0,backIcon:'🔒',verdict:'Mindset fijo + orientación al desempeño',verdictColor:'#b83232',exp:'Este estudiante tiene performance goals: su objetivo es demostrar competencia (o no evidenciar incompetencia), no aprender. Esta es una manifestación típica del mindset fijo en estudiantes con buen rendimiento: evitan situaciones donde puedan fallar públicamente porque el error amenazaría su identidad de «buen estudiante». El conocimiento se acumula pero no se expone al riesgo.',key:'Clave Dweck: el miedo al error público en estudiantes con buen expediente es uno de los indicadores más claros de mindset fijo con altas consecuencias a largo plazo.'},
+  {tag:'Feedback docente',tagColor:'#3a1a7a',tagBg:'#f0e8fa',scenario:'Un estudiante que suele tener muy buenas notas obtiene un 5 en un examen difícil. Visiblemente frustrado, le dice al docente: <em>«Creo que me he bloqueado. Nunca me había pasado esto.»</em>',question:'¿Qué respuesta del docente trabaja mejor el mindset?',options:['«No te preocupes, con tu historial seguro que fue un mal día. En el siguiente te saldrá bien.»','«Que te bloquees en un examen difícil es una señal de que estás en el límite de lo que ya dominas, que es justo donde ocurre el aprendizaje real. ¿Qué parte fue la que más te costó?»'],correct:1,backIcon:'✍️',verdict:'Opción B · Reencuadra la dificultad',verdictColor:'#1a6e42',exp:'La Opción A refuerza la identidad fija («con tu historial») y atribuye el fracaso al azar («mal día»). La Opción B reencuadra la dificultad como una señal positiva de aprendizaje, normaliza el bloqueo como parte del proceso y abre un diálogo sobre el contenido específico. Usa el lenguaje del mindset de crecimiento: la dificultad es un indicador de expansión cognitiva, no de fracaso.',key:'La frase «estás en el límite de lo que ya dominas» convierte la dificultad de amenaza en oportunidad. Es una de las intervenciones más potentes para modificar el mindset in situ.'},
+  {tag:'Identifica el mindset',tagColor:'#1a6a3a',tagBg:'#e8faf0',scenario:'Una estudiante de doctorado, al recibir la revisión de un artículo con extensas observaciones del editor, escribe a su directora: <em>«Las observaciones son duras pero ayudan. El revisor 2 señala un fallo en el diseño que no había visto. Si lo corrijo bien, el artículo va a quedar mucho más sólido. Voy a revisar la metodología esta semana.»</em>',question:'¿Qué mindset refleja esta respuesta?',options:['Mindset fijo','Mindset de crecimiento'],correct:1,backIcon:'🌱',verdict:'Mindset de crecimiento',verdictColor:'#1a6e42',exp:'La estudiante convierte el feedback negativo en información constructiva, mantiene la perspectiva a largo plazo («el artículo quedará más sólido»), no personaliza el error como señal de incapacidad y formula un plan de acción inmediato. Es el patrón típico del incremental theory en nivel avanzado: la crítica es bienvenida porque señala la dirección de mejora.',key:'En niveles académicos avanzados, el mindset de crecimiento se manifiesta en la capacidad de buscar y usar el feedback crítico sin que amenace la autoestima.'},
+  {tag:'Feedback docente',tagColor:'#3a1a7a',tagBg:'#f0e8fa',scenario:'Al corregir un trabajo de grupo, el docente debe dar feedback general a la clase sobre los errores más frecuentes. Dos tercios del grupo han cometido el mismo error conceptual.',question:'¿Qué forma de dar el feedback promueve mejor el mindset de crecimiento en el grupo?',options:['«En general los trabajos tienen un nivel flojo. Este error conceptual tan básico no debería aparecer en tercer año.»','«Dos tercios del grupo cometió este error, lo que me dice que no lo expliqué bien en clase. Vamos a trabajarlo juntos ahora porque es la base de lo que viene.»'],correct:1,backIcon:'✍️',verdict:'Opción B · Feedback de proceso grupal',verdictColor:'#1a6e42',exp:'La Opción A activa la vergüenza grupal y el mindset fijo colectivo: «somos un grupo que no llega al nivel». La Opción B asume responsabilidad compartida, trata el error como información sobre el proceso de enseñanza-aprendizaje y convierte el momento en una oportunidad de aprendizaje activo. Normaliza el error sin trivializarlo y orienta hacia la corrección.',key:'El docente que modela una mentalidad de crecimiento ante sus propios errores pedagógicos («no lo expliqué bien») tiene uno de los efectos más potentes sobre el mindset del grupo.'},
+  {tag:'Identifica el mindset',tagColor:'#1a3a7a',tagBg:'#e8f0fa',scenario:'Dos estudiantes comparan sus notas. El primero dice: <em>«A mí el Derecho Mercantil se me da bien, es que tengo facilidad para los temas jurídicos.»</em> El segundo dice: <em>«Yo tardé en entender el Mercantil, pero cuando empecé a relacionar los casos con la estructura del Código quedó todo mucho más claro.»</em>',question:'¿Qué diferencia de mindset hay entre los dos estudiantes?',options:['Primero: mindset fijo. Segundo: mindset de crecimiento.','Primero: mindset de crecimiento. Segundo: mindset fijo.'],correct:0,backIcon:'🔄',verdict:'Primero: fijo · Segundo: crecimiento',verdictColor:'#1a6e42',exp:'El primer estudiante atribuye el éxito a la aptitud innata («facilidad para los temas jurídicos»): cuando encuentre una parte difícil del Derecho, lo interpretará como señal de que su «facilidad» tiene límites. El segundo atribuye la comprensión al proceso de estudio («tardé», «empecé a relacionar»): cuando encuentre dificultad, buscará una nueva estrategia de comprensión.',key:'Dos estudiantes con notas similares pueden tener mindsets radicalmente distintos. El que importa para el aprendizaje a largo plazo no es la nota actual sino la interpretación que hacen de cómo la obtuvieron.'},
+  {tag:'Diseño de aula',tagColor:'#b85c10',tagBg:'#fef7f0',scenario:'Un docente quiere crear un ambiente de aula que favorezca el mindset de crecimiento. Está diseñando sus primeras tres clases del semestre.',question:'¿Qué práctica tiene mayor impacto en el desarrollo del mindset de crecimiento a nivel grupal?',options:['Empezar el semestre explicando que esta asignatura es difícil pero que todos los presentes han sido seleccionados por su capacidad, por lo que podrán superarla.','Compartir públicamente un error propio relevante del docente y explicar qué aprendió de él, antes de pedir a los estudiantes que hagan lo mismo en grupos pequeños.'],correct:1,backIcon:'🏫',verdict:'Opción B · Modelado del error como aprendizaje',verdictColor:'#1a6e42',exp:'La Opción A refuerza el mindset fijo grupal: «si superáis esto es porque sois capaces», lo que implica que quien no lo supere confirmará que «no era capaz». La Opción B usa el modelado: el docente demuestra con su propio ejemplo que el error es parte del proceso de aprendizaje, y luego crea un espacio seguro para que los estudiantes lo practiquen. Este es uno de los mecanismos más eficaces para establecer normas de grupo orientadas al crecimiento.',key:'La norma de grupo sobre el error (¿es motivo de vergüenza o de aprendizaje?) se establece en las primeras sesiones. El docente es el modelo más poderoso para fijarla.'}
+];
+
+let fcCurrent=0, fcAnswered=[], fcScore=0;
+
+function renderCards(){
+  const deck=document.getElementById('fc-deck');
+  deck.innerHTML='';
+  fcData.forEach((d,i)=>{
+    const card=document.createElement('div');
+    card.className='fc-card'+(i===0?' fc-active':'');
+    card.id='fc-card-'+i;
+    const optBtns=d.options.map((o,j)=>`<button class="cf-opt" onclick="fcAnswer(${i},${j},this)">${o}</button>`).join('');
+    card.innerHTML=`<div class="card-scene"><div class="card-flip" id="flip-${i}"><div class="card-face card-front"><div class="cf-top"><span class="cf-tag" style="background:${d.tagBg};color:${d.tagColor}">${d.tag}</span><div class="cf-scenario">${d.scenario}</div></div><div class="cf-q">${d.question}</div><div class="cf-options">${optBtns}</div></div><div class="card-face card-back"><div class="card-back-inner"><div class="cb-icon">${d.backIcon}</div><div class="cb-verdict" style="color:${d.verdictColor}">${d.verdict}</div><div class="cb-label">Análisis</div><div class="cb-exp">${d.exp}</div><div class="cb-key">${d.key}</div></div></div></div></div>`;
+    deck.appendChild(card);
+  });
+  updateFcUI();
+}
+function fcAnswer(cardIdx,optIdx,btn){
+  if(fcAnswered[cardIdx]!==undefined) return;
+  const d=fcData[cardIdx];
+  fcAnswered[cardIdx]=optIdx;
+  const opts=btn.closest('.cf-options').querySelectorAll('.cf-opt');
+  opts.forEach((b,j)=>{b.disabled=true;if(j===d.correct)b.classList.add('correct');else if(j===optIdx)b.classList.add('wrong');});
+  if(optIdx===d.correct) fcScore++;
+  document.getElementById('fc-flip-btn').classList.remove('hidden');
+}
+function fcFlip(){
+  const flip=document.getElementById('flip-'+fcCurrent);
+  flip.classList.toggle('flipped');
+  document.getElementById('fc-flip-btn').textContent=flip.classList.contains('flipped')?'↩ Ver pregunta':'↩ Ver respuesta';
+}
+function fcNav(dir){
+  const flip=document.getElementById('flip-'+fcCurrent);
+  if(flip) flip.classList.remove('flipped');
+  document.getElementById('fc-card-'+fcCurrent).classList.remove('fc-active');
+  fcCurrent+=dir;
+  document.getElementById('fc-card-'+fcCurrent).classList.add('fc-active');
+  const fb=document.getElementById('fc-flip-btn');
+  fb.textContent='↩ Ver respuesta';
+  fb.classList.toggle('hidden',fcAnswered[fcCurrent]===undefined);
+  updateFcUI();
+}
+function updateFcUI(){
+  const n=fcData.length;
+  document.getElementById('fc-prog-txt').textContent=`Tarjeta ${fcCurrent+1} de ${n}`;
+  document.getElementById('fc-bar').style.width=((fcCurrent+1)/n*100)+'%';
+  document.getElementById('fc-prev').disabled=fcCurrent===0;
+  document.getElementById('fc-next').disabled=fcCurrent===n-1;
+  document.getElementById('fc-flip-btn').classList.toggle('hidden',fcAnswered[fcCurrent]===undefined);
+}
+renderCards();
+
+/* ══ DIAGNÓSTICO MOTIVACIONAL ══ */
+const dtConfig = {
+  sara:  { steps: ['q1','q2','q3','diag'], correct: {1:'B', 2:'B', 3:'B'} },
+  diego: { steps: ['q1','q2','q3','diag'], correct: {1:'B', 2:'B', 3:'B'} },
+  monica:{ steps: ['q1','q2','q3','diag'], correct: {1:'B', 2:'B', 3:'B'} },
+  ruben: { steps: ['q1','q2','q3','diag'], correct: {1:'B', 2:'B', 3:'B'} }
+};
+
+function dtCase(id, btn) {
+  document.querySelectorAll('.dt-case').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.dt-pill').forEach(p => p.classList.remove('on'));
+  document.getElementById('dt-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+function dtAnswer(caseId, step, opt, btn) {
+  const cfg = dtConfig[caseId];
+  const correct = cfg.correct[step];
+  const opts = btn.closest('.dt-options').querySelectorAll('.dt-opt');
+  opts.forEach(o => o.disabled = true);
+  if (opt === correct) {
+    btn.classList.add('selected-right');
+    setTimeout(() => dtAdvance(caseId, step), 400);
+  } else {
+    btn.classList.add('selected-wrong');
+    opts.forEach(o => {
+      const oOpt = o.getAttribute('onclick').match(/'([A-C])'/)[1];
+      if (oOpt === correct) o.classList.add('show-right');
+    });
+    const fb = document.getElementById(caseId + '-' + step + '-' + opt + '-fb');
+    if (fb) fb.classList.add('show');
+  }
+}
+function dtRetry(caseId, step) {
+  const node = document.getElementById(caseId + '-q' + step);
+  const opts = node.querySelectorAll('.dt-opt');
+  opts.forEach(o => { o.disabled = false; o.classList.remove('selected-wrong', 'selected-right', 'show-right'); });
+  node.querySelectorAll('.dt-inline-fb').forEach(f => f.classList.remove('show'));
+}
+function dtAdvance(caseId, completedStep) {
+  const nextStep = completedStep + 1;
+  const conn = document.getElementById(caseId + '-c' + completedStep);
+  if (conn) conn.classList.add('active');
+  const nextId = nextStep <= 3 ? caseId + '-q' + nextStep : caseId + '-diag';
+  const nextNode = document.getElementById(nextId);
+  if (nextNode) {
+    setTimeout(() => {
+      nextNode.classList.add('visible');
+      nextNode.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 200);
+  }
+}
+function dtRestart(caseId) {
+  [2, 3].forEach(step => {
+    const node = document.getElementById(caseId + '-q' + step);
+    if (node) {
+      node.classList.remove('visible');
+      node.querySelectorAll('.dt-opt').forEach(o => { o.disabled = false; o.classList.remove('selected-wrong', 'selected-right', 'show-right'); });
+      node.querySelectorAll('.dt-inline-fb').forEach(f => f.classList.remove('show'));
+    }
+  });
+  const diag = document.getElementById(caseId + '-diag');
+  if (diag) diag.classList.remove('visible');
+  [1, 2, 3].forEach(i => {
+    const c = document.getElementById(caseId + '-c' + i);
+    if (c) c.classList.remove('active');
+  });
+  const q1 = document.getElementById(caseId + '-q1');
+  if (q1) {
+    q1.querySelectorAll('.dt-opt').forEach(o => { o.disabled = false; o.classList.remove('selected-wrong', 'selected-right', 'show-right'); });
+    q1.querySelectorAll('.dt-inline-fb').forEach(f => f.classList.remove('show'));
+  }
+  document.getElementById('dt-' + caseId).scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
